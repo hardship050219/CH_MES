@@ -1,0 +1,34 @@
+<UserControl x:Class="AppZC.UI.AppStartUpPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:internal="clr-namespace:AppZC.UI"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             Width="600" Height="400">
+    <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Image Grid.Row="0" Grid.Column="0" Width="64" Margin="0,0,16,0"
+               Source="Assets/Images/logo.ico"/>
+        <StackPanel Grid.Row="0" Grid.Column="1">
+            <TextBlock Text="苏州中昌智能科技" FontSize="24" FontWeight="Bold"/>
+            <TextBlock Text="Suzhou Zhongchang Intelligent Technology" FontWeight="Bold"/>
+        </StackPanel>
+        <ProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2" Margin="0,16,0,0"
+                     Value="{Binding Progress}" Minimum="0" Maximum="100"/>
+        <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="2">
+            <TextBlock Margin="0,12,0,0" HorizontalAlignment="Center" FontSize="14"
+                       Text="帮 客 户 创 造 价 值"/>
+            <TextBlock HorizontalAlignment="Center" FontSize="14"
+                       Text="Facilitate meaningful value generation for customers"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,96 @@
+{
+  "Database": {
+    "DbType": "Sqlite",
+    "ConnectionString": "Data Source=AppData/AppData.db",
+    "IsAutoCloseConnection": true
+  },
+  /* xx */
+  "TaskServiceHostOptions": {
+    "MaxRemainStartCount": -1,
+    "EnableAutoRestart": true,
+    "IsUseThreadLongRunningMode": false
+  },
+  
+  "GarnetServer": {
+    "Port": 1234,
+    "Address": "127.0.0.1",
+  },
+  
+  /* 业务日志存储路径 */
+  "LogPath": null,
+
+  /* PLC 通讯配置 */
+  "PlcIpAddress": "127.0.0.1",
+  "PlcPort": 2000,
+  "PlcPollingIntervalMs": 300,
+  "PlcReconnectIntervalMs": 5000,
+
+  /* ═══════════════════════════════════ */
+  /* MES 对接配置                        */
+  /* ═══════════════════════════════════ */
+
+  /* MES 环境: Production / PreRelease / Test */
+  "MesEnvironment": "Test",
+
+  /* 生产环境 */
+  "MesProductionUrl": "http://mes.kshg.com/",
+  /* 预发布环境 */
+  "MesPreReleaseUrl": "http://pre-release.mes.kshg.com/",
+  /* 测试环境 */
+  "MesTestUrl": "http://10.211.150.47/",
+
+  /* MES 回调设备地址（任务传输接口完整 URL） */
+  "MesCallbackUrl": "http://SD_03-005.kshg.com:30990/sendOrder1",
+
+  /* 设备/厂商标识 */
+  "EquipmentCode": "",
+  "ReportVendor": "",
+  "ProjectName": "",
+  "ProductionLine": "",
+  "LineName": "",
+
+  /* 线体类型: Harness(线束) / Connector(连接器) */
+  "LineType": "Harness",
+
+  /* MES API 方法名（按文档要求可配置） */
+  /* 条码询问接口 */
+  "MesSnCheckApiPath": "API/ThirdParty/snOperatorStartCheck",
+  /* 报工上报接口 */
+  "MesStationDataApiPath": "API/ThirdParty/receiveStationData/v2",
+
+  /* HTTP 超时 & 重试（条码询问 + 报工上报共用） */
+  "MesHttpTimeoutSec": 2,
+  "MesRetryCount": 3,
+  "MesRetryIntervalMs": 500,
+
+  /* 追溯文件存储根目录 */
+  "TraceFileStorageRoot": "D:/traceDataStorage",
+
+  /* ═══════════════════════════════════ */
+  /* 工站 & 检测属性                     */
+  /* ═══════════════════════════════════ */
+
+  /* 工站代码 & 名称 */
+  "StationCode": "S1",
+  "StationName": "拉力检测",
+
+  /* 拉力检测属性名（含单位），与 PLC 拉力值一一对应 */
+  "TensionAttrNames": [
+    "拉力值1N",
+    "拉力值2N",
+    "拉力值3N",
+    "拉力值4N"
+  ],
+
+  /* ═══════════════════════════════════ */
+  /* 自动异常提报（可选）                  */
+  /* ═══════════════════════════════════ */
+
+  /* 是否启用 */
+  "EnableDefectReport": false,
+  /* 缺陷信息 — 仅在 EnableDefectReport=true 时生效 */
+  "DefectCode": "",
+  "DefectName": "",
+  "DefectDescription": "",
+  "DefectTrackingCard": ""
+}

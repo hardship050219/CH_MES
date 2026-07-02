@@ -1,0 +1,164 @@
+<ui:UiView x:Class="AppZC.UI.Pages.QueryPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="clr-namespace:ZC.UI"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="700">
+
+    <Grid Margin="14">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ══ 左侧：派工单列表 ══ -->
+        <Border Grid.Column="0" CornerRadius="6" Padding="8"
+                Background="{DynamicResource MahApps.Brushes.Gray10}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="2,0,0,4">
+                    <TextBlock Text="派工单" FontSize="13" FontWeight="SemiBold" Foreground="Gray"/>
+                    <TextBlock Text=" (" FontSize="11" Foreground="Gray"/>
+                    <TextBlock Text="{Binding DispatchOrders.Count}" FontSize="11" Foreground="Gray"/>
+                    <TextBlock Text=" 条)" FontSize="11" Foreground="Gray"/>
+                </StackPanel>
+                <ListBox Grid.Row="1" ItemsSource="{Binding DispatchOrders}"
+                         SelectedItem="{Binding SelectedDispatch}"
+                         Background="White" BorderThickness="0">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="6,4" BorderBrush="#EEE" BorderThickness="0,0,0,1">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding DispatchNo}" FontSize="12" FontWeight="SemiBold"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="剩余:" FontSize="10" Foreground="Gray"/>
+                                        <TextBlock Text="{Binding RemainingQuantity}" FontSize="10" Margin="2,0,0,0"/>
+                                        <TextBlock Text="/" FontSize="10" Foreground="Gray"/>
+                                        <TextBlock Text="{Binding DispatchQuantity}" FontSize="10" Margin="2,0,0,0"/>
+                                        <TextBlock Text=" 物料:" FontSize="10" Foreground="Gray" Margin="8,0,0,0"/>
+                                        <TextBlock Text="{Binding MaterialNo}" FontSize="10"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <GridSplitter Grid.Column="1" Width="5" HorizontalAlignment="Center" VerticalAlignment="Stretch"
+                      Background="Transparent"/>
+
+        <!-- ══ 右侧：生产结果 ══ -->
+        <Border Grid.Column="2" CornerRadius="6" Padding="8"
+                Background="{DynamicResource MahApps.Brushes.Gray10}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- 筛选栏 -->
+                <Border Grid.Row="0" Padding="6" Margin="0,0,0,6" CornerRadius="4"
+                        Background="{DynamicResource MahApps.Brushes.Gray09}">
+                    <StackPanel>
+                        <WrapPanel Margin="0,0,0,4">
+                            <TextBlock Text="条码:" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <TextBox Text="{Binding FilterSN, UpdateSourceTrigger=PropertyChanged}"
+                                     Width="160" FontSize="12" Margin="0,0,12,0"/>
+                            <TextBlock Text="日期:" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <DatePicker SelectedDate="{Binding FilterDateStart}" Width="120" FontSize="12"
+                                        Margin="0,0,4,0"/>
+                            <TextBlock Text="~" FontSize="11" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                            <DatePicker SelectedDate="{Binding FilterDateEnd}" Width="120" FontSize="12"
+                                        Margin="0,0,8,0"/>
+                            <Button Content="查询" FontSize="12" Width="50" Height="24" Padding="0"
+                                    Style="{StaticResource MahApps.Styles.Button}"
+                                    Command="{Binding QueryResultsCommand}"/>
+                        </WrapPanel>
+                        <!-- 汇总 -->
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="合计:" FontSize="11" Foreground="Gray"/>
+                            <TextBlock Text="{Binding TotalCount}" FontSize="11" FontWeight="SemiBold" Margin="2,0,0,0"/>
+                            <TextBlock Text="  OK:" FontSize="11" Foreground="Gray" Margin="10,0,0,0"/>
+                            <TextBlock Text="{Binding OkCount}" FontSize="11" Foreground="#27AE60" FontWeight="SemiBold" Margin="2,0,0,0"/>
+                            <TextBlock Text="  NG:" FontSize="11" Foreground="Gray" Margin="10,0,0,0"/>
+                            <TextBlock Text="{Binding NgCount}" FontSize="11" Foreground="#E74C3C" FontWeight="SemiBold" Margin="2,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- 表头 -->
+                <Grid Grid.Row="1" Margin="4,0,0,2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="130"/>
+                        <ColumnDefinition Width="80"/>
+                        <ColumnDefinition Width="50"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="60"/>
+                        <ColumnDefinition Width="80"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Text="结果" FontSize="10" Foreground="Gray"/>
+                    <TextBlock Text="条码" Grid.Column="1" FontSize="10" Foreground="Gray"/>
+                    <TextBlock Text="压力1" Grid.Column="2" FontSize="10" Foreground="Gray"/>
+                    <TextBlock Text="压力2" Grid.Column="3" FontSize="10" Foreground="Gray"/>
+                    <TextBlock Text="压力3" Grid.Column="4" FontSize="10" Foreground="Gray"/>
+                    <TextBlock Text="压力4" Grid.Column="5" FontSize="10" Foreground="Gray"/>
+                    <TextBlock Text="报工" Grid.Column="6" FontSize="10" Foreground="Gray"/>
+                    <TextBlock Text="时间" Grid.Column="7" FontSize="10" Foreground="Gray"/>
+                </Grid>
+
+                <!-- 数据列表 -->
+                <ListBox Grid.Row="2" ItemsSource="{Binding ProductionResults}"
+                         Background="White" BorderThickness="0"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Padding="4,2" BorderBrush="#EEE" BorderThickness="0,0,0,1">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="50"/>
+                                        <ColumnDefinition Width="130"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="50"/>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="{Binding CheckResult}" FontSize="11"
+                                               Foreground="Green"/>
+                                    <TextBlock Grid.Column="1" Text="{Binding SN}" FontSize="11"/>
+                                    <TextBlock Grid.Column="2" Text="{Binding Pressure1,StringFormat=F3}" FontSize="11"/>
+                                    <TextBlock Grid.Column="3" Text="{Binding Pressure2,StringFormat=F3}" FontSize="11"/>
+                                    <TextBlock Grid.Column="4" Text="{Binding Pressure3,StringFormat=F3}" FontSize="11"/>
+                                    <TextBlock Grid.Column="5" Text="{Binding Pressure4,StringFormat=F3}" FontSize="11"/>
+                                    <TextBlock Grid.Column="6" FontSize="11"
+                                               Foreground="Green"
+                                               Text="✓"/>
+                                    <TextBlock Grid.Column="7" FontSize="10" Foreground="Gray">
+                                        <TextBlock.Text>
+                                            <Binding Path="CreatedAt" StringFormat="{}{0:MM-dd HH:mm}"/>
+                                        </TextBlock.Text>
+                                    </TextBlock>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+    </Grid>
+</ui:UiView>

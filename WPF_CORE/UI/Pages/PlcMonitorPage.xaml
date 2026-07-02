@@ -1,0 +1,56 @@
+<ui:UiView x:Class="AppZC.UI.Pages.PlcMonitorPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="clr-namespace:ZC.UI"
+             mc:Ignorable="d"
+             d:DesignWidth="800" d:DesignHeight="600">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="PLC 监控" FontSize="24" FontWeight="Bold" Margin="0,0,0,16"/>
+
+        <StackPanel Grid.Row="1">
+            <!-- 状态 -->
+            <Border Background="{DynamicResource MahApps.Brushes.Gray10}" CornerRadius="4" Padding="16" Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,32,0">
+                        <TextBlock Text="状态控制 (D1000)" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding ReadStruct.状态控制}" FontSize="20"/>
+                        <TextBlock Text="0=等待扫码 1=扫码OK 2=OK 3=NG" FontSize="11" Foreground="Gray"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- 压力值 -->
+            <Border Background="{DynamicResource MahApps.Brushes.Gray10}" CornerRadius="4" Padding="16">
+                <StackPanel>
+                    <TextBlock Text="压力检测值" FontWeight="Bold" Margin="0,0,0,8"/>
+                    <UniformGrid Columns="2">
+                        <StackPanel Margin="4">
+                            <TextBlock Text="压力值1 (D1002)"/>
+                            <TextBlock Text="{Binding ReadStruct.压力值1}" FontSize="18"/>
+                        </StackPanel>
+                        <StackPanel Margin="4">
+                            <TextBlock Text="压力值2 (D1004)"/>
+                            <TextBlock Text="{Binding ReadStruct.压力值2}" FontSize="18"/>
+                        </StackPanel>
+                        <StackPanel Margin="4">
+                            <TextBlock Text="压力值3 (D1006)"/>
+                            <TextBlock Text="{Binding ReadStruct.压力值3}" FontSize="18"/>
+                        </StackPanel>
+                        <StackPanel Margin="4">
+                            <TextBlock Text="压力值4 (D1008)"/>
+                            <TextBlock Text="{Binding ReadStruct.压力值4}" FontSize="18"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </Grid>
+</ui:UiView>

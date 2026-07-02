@@ -1,0 +1,1 @@
+namespace AppZC { internal static class BuildVersion { internal const string Value = "27.183.1129"; } }

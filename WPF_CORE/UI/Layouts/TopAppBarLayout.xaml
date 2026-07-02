@@ -1,0 +1,37 @@
+<ui:ApplicationLayoutView x:Class="AppZC.UI.Layouts.TopAppBarLayout"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:ui="clr-namespace:ZC.UI"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <!-- AppBar -->
+        <StackPanel x:Name="AppBarPanel" Grid.Row="0" Orientation="Horizontal">
+            <Border Width="{Binding AppBarSettings.LeftUsedWidth, Mode=OneWay}"/>
+            <TabControl x:Name="TabStrip1"
+                       Height="{Binding AppBarSettings.Height, Mode=OneWayToSource}"
+                       ItemsSource="{Binding NavManager.NavInfos}"
+                       SelectedItem="{Binding SelectedNavData}">
+                <TabControl.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Header}" FontSize="12" Margin="4"/>
+                    </DataTemplate>
+                </TabControl.ItemTemplate>
+                <TabControl.ContentTemplate>
+                    <DataTemplate>
+                        <!-- 内容由 NavManager 管理 -->
+                    </DataTemplate>
+                </TabControl.ContentTemplate>
+            </TabControl>
+            <Border Width="{Binding AppBarSettings.RightUseWidth, Mode=OneWay}"/>
+        </StackPanel>
+        <!-- 分隔线 -->
+        <Border Grid.Row="1" BorderThickness="0,0,0,0.5" BorderBrush="#BDCCD9"/>
+    </Grid>
+</ui:ApplicationLayoutView>

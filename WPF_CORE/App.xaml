@@ -1,0 +1,32 @@
+﻿<Application x:Class="AppZC.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AppZC"
+             ShutdownMode="OnMainWindowClose">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/Light.Blue.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+            <SolidColorBrush x:Key="App.PrimaryBlueBrush" Color="#2F80ED"/>
+            <SolidColorBrush x:Key="App.LightBlueBrush" Color="#EAF3FF"/>
+            <SolidColorBrush x:Key="App.WindowBgBrush" Color="#F7FAFF"/>
+            <Style TargetType="Window">
+                <Setter Property="Background" Value="{StaticResource App.WindowBgBrush}"/>
+            </Style>
+            <Style TargetType="Button">
+                <Setter Property="Foreground" Value="{StaticResource App.PrimaryBlueBrush}"/>
+                <Setter Property="BorderBrush" Value="#C9DFFF"/>
+                <Setter Property="Background" Value="#F2F8FF"/>
+                <Setter Property="Padding" Value="10,5"/>
+            </Style>
+            <Style TargetType="TextBox">
+                <Setter Property="BorderBrush" Value="#C9DFFF"/>
+                <Setter Property="Background" Value="White"/>
+                <Setter Property="Foreground" Value="#1F2D3D"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
