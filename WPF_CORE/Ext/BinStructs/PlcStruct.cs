@@ -24,7 +24,7 @@ namespace AppZC.Ext.BinStructs;
 [BinaryStruct(Length = 10, LengthUnit = 2,
 	DefaultWriter = nameof(ReadWriteConnection), DefaultReader = nameof(ReadWriteConnection))]
 
-[BinaryPointGroup(Name = "Main", Start = 1000, End = 1010, Points = ["*"], SrcAddress = "D1000")]
+[BinaryPointGroup(Name = "Main", Start = 1000, End = 1020, Points = ["*"], SrcAddress = "D1000")]
 public partial class PlcStruct
 {
 	public IBinaryReadWriteConnection ReadWriteConnection = null!;
@@ -52,6 +52,22 @@ public partial class PlcStruct
 	/// <summary>D1008-D1009: 压力值4 (float)</summary>
 	[BinaryPoint(Offset = 1008, SrcAddress = "D1008", ByteLength = 4, Description = "压力值4")]
 	public partial float 压力值4 { get; set; }
+	
+	/// <summary>D1002-D1003: 压力值1 (float)</summary>
+	[BinaryPoint(Offset = 1010, SrcAddress = "D1010", ByteLength = 2, Description = "压力值OK1")]
+	public partial float 压力值OK1 { get; set; }
+
+	/// <summary>D1004-D1005: 压力值2 (float)</summary>
+	[BinaryPoint(Offset = 1011, SrcAddress = "D1012", ByteLength = 2, Description = "压力值OK2")]
+	public partial float 压力值OK2 { get; set; }
+
+	/// <summary>D1006-D1007: 压力值3 (float)</summary>
+	[BinaryPoint(Offset = 1012, SrcAddress = "D1014", ByteLength = 2, Description = "压力值OK3")]
+	public partial float 压力值OK3 { get; set; }
+
+	/// <summary>D1008-D1009: 压力值4 (float)</summary>
+	[BinaryPoint(Offset = 1013, SrcAddress = "D1016", ByteLength = 2, Description = "压力值OK4")]
+	public partial float 压力值OK4 { get; set; }
 
 	// ── HSL 读取方法 ──
 

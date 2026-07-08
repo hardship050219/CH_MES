@@ -182,7 +182,7 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 			UpdateFlow();
 		};
 
-		plc.OnResultReady += (pressures, isOk) =>
+		plc.OnResultReady += (pressures, isOk, tensionOk) =>
 		{
 			PressureDisplay = string.Join(" / ", pressures.Select(p => p.ToString("F3")));
 			AppendLog($"检测完成: {(isOk ? "OK" : "NG")}  压力: {PressureDisplay}");

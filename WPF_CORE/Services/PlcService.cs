@@ -44,7 +44,7 @@ public partial class PlcService : IBackgroundService, IDisposable
 	/// PLC 检测完成（状态=2或3），携带压力值数组和总体结果。
 	/// 调用方应调用 MesIntegration.ReportWithTensionAsync 上报。
 	/// </summary>
-	public event Action<float[], bool>? OnResultReady;
+	public event Action<float[], bool, bool[]>? OnResultReady;
 
 	public PlcService(AppConfig appConfig, PlcStruct readStruct)
 	{
@@ -208,17 +208,29 @@ public partial class PlcService : IBackgroundService, IDisposable
 
 						case 2:
 						case 3:
-							// 检测完成 — 读取压力值
+							// 检测完成 — 读取压力值和OK标志
 							ReadPressureValues();
+							ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值OK1));
+							ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值OK2));
+							ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值OK3));
+							ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值OK4));
 							var pressures = new[]
 							{
 								ReadStruct.压力值1, ReadStruct.压力值2,
 								ReadStruct.压力值3, ReadStruct.压力值4,
 							};
+							var tensionOk = new[]
+							{
+								(int)ReadStruct.压力值OK1 == 1,
+								(int)ReadStruct.压力值OK2 == 1,
+								(int)ReadStruct.压力值OK3 == 1,
+								(int)ReadStruct.压力值OK4 == 1,
+							};
 							var isOk = status == 2;
-							_logger.Info("PLC 检测完成: {0}, 压力值=[{1}]",
-								isOk ? "OK" : "NG", string.Join(", ", pressures));
-							OnResultReady?.Invoke(pressures, isOk);
+							_logger.Info("PLC 检测完成: {0}, 压力值=[{1}], OK标志=[{2}]",
+								isOk ? "OK" : "NG", string.Join(", ", pressures),
+								string.Join(", ", tensionOk.Select(b => b ? "OK" : "NG")));
+							OnResultReady?.Invoke(pressures, isOk, tensionOk);
 							PlcClient.Write("D1000", (short)0);
 							break;
 					}
@@ -242,9 +254,21 @@ public partial class PlcService : IBackgroundService, IDisposable
 	/// <summary>读取 D1002-D1008 四个压力值</summary>
 	private void ReadPressureValues()
 	{
-		ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值1));
-		ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值2));
-		ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值3));
-		ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值4));
+		var readresult1 = PlcClient.ReadFloat("D1002");
+		var readresult2 = PlcClient.ReadFloat("D1004");
+		var readresult3 = PlcClient.ReadFloat("D1006");
+		var readresult4 = PlcClient.ReadFloat("D1008");
+		var readresult5 = PlcClient.ReadInt16("D1010");
+		var readresult6 = PlcClient.ReadInt16("D1012");
+		var readresult7 = PlcClient.ReadInt16("D1014");
+		var readresult8 = PlcClient.ReadInt16("D1016");
+		ReadStruct.压力值1 = readresult1.Content;
+		ReadStruct.压力值2 = readresult2.Content;
+		ReadStruct.压力值3 = readresult3.Content;
+		ReadStruct.压力值4 = readresult4.Content;
+		ReadStruct.压力值OK1 = readresult5.Content;
+		ReadStruct.压力值OK2 = readresult6.Content;
+		ReadStruct.压力值OK3 = readresult7.Content;
+		ReadStruct.压力值OK4 = readresult8.Content;
 	}
 }

@@ -274,6 +274,7 @@ public class MesIntegrationService : IBackgroundService, IDisposable
 		bool overallResult,
 		string[]? imgFiles = null,
 		int goodPieces = 0, int ngPieces = 0,
+		bool[]? tensionOkFlags = null,
 		CancellationToken ct = default)
 	{
 		if (_currentOrder == null)
@@ -302,6 +303,19 @@ public class MesIntegrationService : IBackgroundService, IDisposable
 		checkData.SetAttrValue(6, sn);
 		checkData.SetAttrName(7, "操作人员");
 		checkData.SetAttrValue(7, _currentOrder?.OperatorNo);
+
+		// 各拉力值 OK/NG 判定（来自 PLC）
+		if (tensionOkFlags != null && tensionOkFlags.Length >= 4)
+		{
+			checkData.SetAttrName(8, "拉力值1(OK/NG)");
+			checkData.SetAttrValue(8, tensionOkFlags[0] ? "OK" : "NG");
+			checkData.SetAttrName(9, "拉力值2(OK/NG)");
+			checkData.SetAttrValue(9, tensionOkFlags[1] ? "OK" : "NG");
+			checkData.SetAttrName(10, "拉力值3(OK/NG)");
+			checkData.SetAttrValue(10, tensionOkFlags[2] ? "OK" : "NG");
+			checkData.SetAttrName(11, "拉力值4(OK/NG)");
+			checkData.SetAttrValue(11, tensionOkFlags[3] ? "OK" : "NG");
+		}
 
 		// ── 构建请求 ──
 		var request = new StationDataReportRequest

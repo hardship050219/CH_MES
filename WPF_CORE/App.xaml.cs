@@ -180,7 +180,7 @@ public partial class App : Application
 
 			// ══ PLC 事件 → MES 流程 ══
 			// D1000=2/3 时，上报拉力值到 MES
-			Plc.OnResultReady += (pressures, isOk) =>
+			Plc.OnResultReady += (pressures, isOk, tensionOk) =>
 			{
 				var sn = MesIntegration.CurrentSN;
 				if (string.IsNullOrEmpty(sn))
@@ -188,7 +188,7 @@ public partial class App : Application
 					StartupLogger.Warn("PLC 检测完成但无当前条码，跳过报工");
 					return;
 				}
-				_ = MesIntegration.ReportWithTensionAsync(sn, pressures, isOk);
+				_ = MesIntegration.ReportWithTensionAsync(sn, pressures, isOk, tensionOkFlags: tensionOk);
 			};
 
 			// D1000=0 时，等待扫码
