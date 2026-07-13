@@ -12,6 +12,7 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -151,9 +152,63 @@
         </Border>
 
         <!-- ══════════════════════════════════════════ -->
-        <!-- ③ PLC 状态条 -->
+        <!-- ③ 台架信息（MES_Station 专属） -->
         <!-- ══════════════════════════════════════════ -->
         <Border Grid.Row="2" CornerRadius="6" Padding="10,8" Margin="0,0,0,10"
+                Background="{DynamicResource MahApps.Brushes.Gray10}">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Visibility" Value="Collapsed"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding IsMesStationMode}" Value="True">
+                            <Setter Property="Visibility" Value="Visible"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel>
+                <TextBlock Text="台架信息" FontSize="11" Foreground="Gray" Margin="0,0,0,4"/>
+                <Grid Margin="0,0,0,6">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="选择台架:" FontSize="12"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <ComboBox Grid.Column="1" ItemsSource="{Binding Stands}"
+                              SelectedItem="{Binding SelectedStand}"
+                              Width="120" HorizontalAlignment="Left"/>
+                    <Button Grid.Column="2" Content="复位" FontSize="12"
+                            Width="60" Height="28" Padding="0" Margin="12,0,0,0"
+                            Style="{StaticResource MahApps.Styles.Button}"
+                            Command="{Binding ResetStandCommand}"/>
+                </Grid>
+                <StackPanel Orientation="Horizontal">
+                    <StackPanel Margin="0,0,16,0" MinWidth="60">
+                        <TextBlock Text="拉力 1" FontSize="10" Foreground="Gray"/>
+                        <TextBlock Text="{Binding Press1, StringFormat=N3}" FontSize="16" FontWeight="Bold"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,0" MinWidth="60">
+                        <TextBlock Text="拉力 2" FontSize="10" Foreground="Gray"/>
+                        <TextBlock Text="{Binding Press2, StringFormat=N3}" FontSize="16" FontWeight="Bold"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,16,0" MinWidth="60">
+                        <TextBlock Text="拉力 3" FontSize="10" Foreground="Gray"/>
+                        <TextBlock Text="{Binding Press3, StringFormat=N3}" FontSize="16" FontWeight="Bold"/>
+                    </StackPanel>
+                    <StackPanel MinWidth="60">
+                        <TextBlock Text="拉力 4" FontSize="10" Foreground="Gray"/>
+                        <TextBlock Text="{Binding Press4, StringFormat=N3}" FontSize="16" FontWeight="Bold"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- ══════════════════════════════════════════ -->
+        <!-- ④ PLC 状态条 -->
+        <!-- ══════════════════════════════════════════ -->
+        <Border Grid.Row="3" CornerRadius="6" Padding="10,8" Margin="0,0,0,10"
                 Background="{DynamicResource MahApps.Brushes.Gray10}">
             <StackPanel Orientation="Horizontal">
                 <!-- PLC 连接 -->
@@ -180,9 +235,9 @@
         </Border>
 
         <!-- ══════════════════════════════════════════ -->
-        <!-- ④ 日志 -->
+        <!-- ⑤ 日志 -->
         <!-- ══════════════════════════════════════════ -->
-        <Border Grid.Row="3" CornerRadius="6" Padding="6"
+        <Border Grid.Row="4" CornerRadius="6" Padding="6"
                 Background="{DynamicResource MahApps.Brushes.Gray10}">
             <Grid>
                 <Grid.RowDefinitions>

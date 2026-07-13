@@ -7,6 +7,7 @@ using AppZC.Services;
 using NLog;
 using ZC.Mvvm;
 
+
 namespace AppZC.UI.Pages;
 
 [AddToIOC(Lifetime = LifetimeType.Singleton)]
@@ -55,6 +56,20 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 	public partial string PressureDisplay { get; set; } = "-";
 	public partial int FailedCount { get; set; }
 	public partial Brush FailedCountBrush { get; set; } = Brushes.Gray;
+	public partial bool IsMesStationMode { get; set; }
+
+#if MES_STATION
+	// ════════════════════════════════════════════════════════
+	// 料号切换（MES_Station 专属）
+	// ════════════════════════════════════════════════════════
+	public List<string> Stands { get; } = ["一号台架", "二号台架"];
+	public partial string SelectedStand { get; set; } = "一号台架";
+
+	public partial double Press1 { get; set; }
+	public partial double Press2 { get; set; }
+	public partial double Press3 { get; set; }
+	public partial double Press4 { get; set; }
+#endif
 
 	// ════════════════════════════════════════════════════════
 	// 扫码输入
@@ -88,6 +103,24 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 		App.CurrentApp.Plc.WriteScanReset();
 		AppendLog("扫码已清空，PLC D1000 已复位");
 	}
+
+#if MES_STATION
+	/// <summary>台架复位（MES_Station 专属）</summary>
+	public void @ResetStand()
+	{
+		var result = MessageBox.Show(
+			"确定要复位台架吗？",
+			"确认复位",
+			MessageBoxButton.YesNo,
+			MessageBoxImage.Question);
+
+		if (result == MessageBoxResult.Yes)
+		{
+			// TODO: 后续添加复位任务
+			AppendLog("台架复位已确认");
+		}
+	}
+#endif
 
 	/// <summary>扫码枪回车后调用：调用 MES 条码询问，OK 则通知 PLC</summary>
 	public async Task OnScanSubmitAsync()
@@ -153,6 +186,10 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 		StationInfo = $"{config.StationCode} / {config.StationName}";
 		EquipmentCode = config.EquipmentCode;
 
+#if MES_STATION
+		IsMesStationMode = true;
+#endif
+
 		// ── MES 事件 ──
 		_mes.OnOrderReceived += order =>
 		{
@@ -201,6 +238,12 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 			CurrentSN = _mes.CurrentSN ?? "-";
 			FailedCount = _mes.FailedReportCount;
 			FailedCountBrush = FailedCount > 0 ? new SolidColorBrush(Color.FromRgb(0xE7, 0x4C, 0x3C)) : Brushes.Gray;
+#if MES_STATION
+			Press1 = plcStruct.压力值1;
+			Press2 = plcStruct.压力值2;
+			Press3 = plcStruct.压力值3;
+			Press4 = plcStruct.压力值4;
+#endif
 			UpdateFlow();
 		};
 		_pollTimer.Start();

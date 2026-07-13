@@ -16,6 +16,7 @@
 
 		<AssemblyName>AppZC</AssemblyName>
 		<RootNamespace>AppZC</RootNamespace>
+		<DefineConstants>$(DefineConstants);WPF_CORE</DefineConstants>
 		<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
 		<CompilerGeneratedFilesOutputPath>Ext/.generated</CompilerGeneratedFilesOutputPath>
 
@@ -33,14 +34,13 @@
 		<Resource Include="Assets\Images\logo.ico" />
 		<Folder Include="Assets/@Copy" />
 		<Folder Include="Ext\.generated\" />
-		<Folder Include="UI\Ext\Models\" />
 		<None Include="Ext\.generated\**\*" />
 	</ItemGroup>
 
 	<ItemGroup>
 	  <COMReference Include="BarTender">
 	    <WrapperTool>tlbimp</WrapperTool>
-	    <VersionMinor>1</VersionMinor>
+	    <VersionMinor>3</VersionMinor>
 	    <VersionMajor>11</VersionMajor>
 	    <Guid>d58562c1-e51b-11cf-8941-00a024a9083f</Guid>
 	    <Lcid>0</Lcid>
@@ -48,6 +48,7 @@
 	    <EmbedInteropTypes>true</EmbedInteropTypes>
 	  </COMReference>
 	</ItemGroup>
+
 
 	<!-- Nuget 引用 -->
 	<ItemGroup>
@@ -77,6 +78,9 @@
 	  </Reference>
 	</ItemGroup>
 
+
+	<!-- ══ 共享项目引用 ══ -->
+	<Import Project="..\Shared\Shared.projitems" Label="Shared" />
 
 	<!-- 资源文件拷贝任务 -->
 	<Target Name="资源文件拷贝任务" AfterTargets="Build">

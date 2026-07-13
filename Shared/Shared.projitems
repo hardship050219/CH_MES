@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <HasSharedItems>true</HasSharedItems>
+    <SharedGUID>{D4A2C8E1-7B3F-4F91-A6D2-5E8C0F1B9A3D}</SharedGUID>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- ── 项目共享文件 (App.xaml / MainWindow.xaml / AssemblyInfo) ── -->
+    <ApplicationDefinition Include="$(MSBuildThisFileDirectory)App.xaml" />
+    <Compile Include="$(MSBuildThisFileDirectory)App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+    </Compile>
+    <Page Include="$(MSBuildThisFileDirectory)MainWindow.xaml" />
+    <Compile Include="$(MSBuildThisFileDirectory)MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)AssemblyInfo.cs" />
+    <!-- ── Global usings ── -->
+    <Compile Include="$(MSBuildThisFileDirectory)Global.cs" />
+    <!-- ── AppConfig ── -->
+    <Compile Include="$(MSBuildThisFileDirectory)Assets\Assets.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Assets\Configs\AppConfig.cs" />
+    <!-- ── Ext ── -->
+    <Compile Include="$(MSBuildThisFileDirectory)Ext\AppVersion.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Ext\BinStructs\PlcStruct.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Ext\DbModels\AutoSplitTableAttribute.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Ext\DbModels\DispatchOrder.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Ext\DbModels\PlcRecord.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Ext\DbModels\ProductionResult.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Ext\DbModels\User.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Ext\Models\MesModels.cs" />
+    <!-- ── Services ── -->
+    <Compile Include="$(MSBuildThisFileDirectory)Services\DatabaseService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\IBackgroundService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\MesApiClient.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\MesHttpServer.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\MesIntegrationService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PlcRecordRepository.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PlcService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\PrinterApp.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\ServiceBootstrapper.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\SplitTableRepository.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\TraceFileStorage.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)Services\WriteQueue.cs" />
+    <!-- ── UI Framework ── -->
+    <Compile Include="$(MSBuildThisFileDirectory)UI\AppVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Framework\ApplicationViewModel.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Framework\LayoutFramework.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Framework\Models.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Framework\Navigation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Framework\Notification.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Framework\UiBaseTypes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Framework\ViewModelLocator.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Ext\UiVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Ext\Converters\IconNameToPathConverter.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Behaviors\PasswordBoxBinding.cs" />
+    <!-- ── UI Pages (code-behind + VM) ── -->
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\AppStartUpPage.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\AppStartUpVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\ConfigPage.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\ConfigVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\MainPage.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\MainVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\PlcMonitorPage.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\PlcMonitorVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\QueryPage.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\QueryVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\RegisterPage.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\RegisterVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\@Internal\AboutUsPage.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\@Internal\AboutUsVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Layouts\DefaultLayout.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Layouts\StartUpLayout.xaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Layouts\TopAppBarLayout.xaml.cs" />
+    <!-- ── UI Pages (XAML) ── -->
+    <Page Include="$(MSBuildThisFileDirectory)UI\AppView.xaml" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\AppView.xaml.cs" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\AppStartUpPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\ConfigPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\MainPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\PlcMonitorPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\QueryPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\RegisterPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\@Internal\AboutUsPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Layouts\DefaultLayout.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Layouts\StartUpLayout.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Layouts\TopAppBarLayout.xaml" />
+  </ItemGroup>
+</Project>

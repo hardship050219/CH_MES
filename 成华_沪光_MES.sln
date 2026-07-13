@@ -1,11 +1,14 @@
-﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.37012.4 d17.14
+# Visual Studio Version 18
+VisualStudioVersion = 18.6.11822.322 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WPF_CORE", "WPF_CORE\WPF_CORE.csproj", "{6F139793-CA51-4FC7-B19C-14E1D702FDD0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Z.SLN", "-\Z.SLN.csproj", "{1B309247-21D5-4A5B-8FFD-51C013D53D6D}"
+EndProject
+Project("{D954291E-2A0B-460D-934E-DC6B0785DB48}") = "Shared", "Shared\Shared.shproj", "{D4A2C8E1-7B3F-4F91-A6D2-5E8C0F1B9A3D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MES_Station", "MES_Station\MES_Station.csproj", "{B7E3F1A8-2D5C-4E9F-A1B3-6C8D0E2F4A7B}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,11 +24,20 @@ Global
 		{1B309247-21D5-4A5B-8FFD-51C013D53D6D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1B309247-21D5-4A5B-8FFD-51C013D53D6D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1B309247-21D5-4A5B-8FFD-51C013D53D6D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B7E3F1A8-2D5C-4E9F-A1B3-6C8D0E2F4A7B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B7E3F1A8-2D5C-4E9F-A1B3-6C8D0E2F4A7B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B7E3F1A8-2D5C-4E9F-A1B3-6C8D0E2F4A7B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B7E3F1A8-2D5C-4E9F-A1B3-6C8D0E2F4A7B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {A89E89FA-6EF1-4086-8E7E-82420932C247}
+	EndGlobalSection
+	GlobalSection(SharedMSBuildProjectFiles) = preSolution
+		Shared\Shared.projitems*{6f139793-ca51-4fc7-b19c-14e1d702fdd0}*SharedItemsImports = 5
+		Shared\Shared.projitems*{b7e3f1a8-2d5c-4e9f-a1b3-6c8d0e2f4a7b}*SharedItemsImports = 5
+		Shared\Shared.projitems*{d4a2c8e1-7b3f-4f91-a6d2-5e8c0f1b9a3d}*SharedItemsImports = 13
 	EndGlobalSection
 EndGlobal

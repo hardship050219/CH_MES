@@ -1,0 +1,117 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+		<PropertyGroup>
+			<OutputType>Exe</OutputType>
+			<TargetFramework>net10.0-windows</TargetFramework>
+			<LangVersion>preview</LangVersion>
+			<Nullable>enable</Nullable>
+			<ImplicitUsings>true</ImplicitUsings>
+			<UseWPF>true</UseWPF>
+			<RuntimeIdentifier>win-x64</RuntimeIdentifier>
+			<ApplicationManifest>Assets/Configs/app.manifest</ApplicationManifest>
+			<SatelliteResourceLanguages>zh-CN</SatelliteResourceLanguages>
+			<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+			<AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+			<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+			<AssemblyName>MES_Station</AssemblyName>
+			<RootNamespace>AppZC</RootNamespace>
+			<DefineConstants>$(DefineConstants);MES_STATION</DefineConstants>
+			<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+			<CompilerGeneratedFilesOutputPath>Ext/.generated</CompilerGeneratedFilesOutputPath>
+
+			<CoreLibDllPath>..\-\libs\Core</CoreLibDllPath>
+
+			<AssemblyVersion>1.0.*</AssemblyVersion>
+			<Deterministic>false</Deterministic>
+		</PropertyGroup>
+
+		<PropertyGroup Condition=" '$(Configuration)' == 'Release' ">
+			<Optimize>false</Optimize>
+		</PropertyGroup>
+
+		<ItemGroup>
+		  <COMReference Include="BarTender">
+		    <WrapperTool>tlbimp</WrapperTool>
+		    <VersionMinor>3</VersionMinor>
+		    <VersionMajor>11</VersionMajor>
+		    <Guid>d58562c1-e51b-11cf-8941-00a024a9083f</Guid>
+		    <Lcid>0</Lcid>
+		    <Isolated>false</Isolated>
+		    <EmbedInteropTypes>true</EmbedInteropTypes>
+		  </COMReference>
+		</ItemGroup>
+
+		<ItemGroup>
+			<Resource Include="Assets\Images\logo.ico" />
+			<Folder Include="Assets\@Copy" />
+			<Folder Include="Ext\.generated\" />
+		</ItemGroup>
+
+
+		<!-- Nuget 引用 -->
+		<ItemGroup>
+			<PackageReference Include="Microsoft.Garnet" Version="1.0.87" />
+			<PackageReference Include="NLog" Version="6.0.3" />
+			<PackageReference Include="NLog.Database" Version="6.0.3" />
+			<PackageReference Include="SqlSugarCoreNoDrive" Version="5.1.4.205" />
+			<PackageReference Include="Microsoft.Data.Sqlite" Version="9.0.9" />
+			<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+			<PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+			<PackageReference Include="MahApps.Metro" Version="2.4.10" />
+			<PackageReference Include="MahApps.Metro.IconPacks" Version="5.1.0" />
+		</ItemGroup>
+
+		<!-- CORE.LIB DLL 引用 -->
+		<ItemGroup Condition="'$(CoreLibDllPath)'!=''">
+			<Reference Include="$(CoreLibDllPath)/ZC.Core.dll" />
+			<Reference Include="$(CoreLibDllPath)/ZC.Core.Enhance.dll" />
+			<Analyzer Include="$(CoreLibDllPath)/ZC.Core.RoslynGen.dll" />
+		</ItemGroup>
+		<ItemGroup>
+		  <Reference Include="HslCommunication">
+		    <HintPath>..\-\libs\Core\HslCommunication.dll</HintPath>
+		  </Reference>
+		  <Reference Include="SoftwareLicensing">
+		    <HintPath>Assets\SoftwareLicing\SoftwareLicensing.dll</HintPath>
+		  </Reference>
+		</ItemGroup>
+
+		<!-- ══ 共享项目引用 ══ -->
+		<Import Project="..\Shared\Shared.projitems" Label="Shared" />
+
+		<!-- 资源文件拷贝任务 -->
+		<Target Name="资源文件拷贝任务" AfterTargets="Build">
+			<ItemGroup>
+				<ToBinFiles Include="$(ProjectDir)Assets/@Copy/ToBin/**/*.*" />
+				<ToDataFiles Include="$(ProjectDir)Assets/@Copy/ToData/**/*.*" />
+				<AssetsFiles Include="Assets/**/*.*" Exclude="Assets/**/*.cs;Assets/**/*.private.*;Assets/@Libs/**/*.*;Assets/Styles/**/*.*;Assets/UI/**/*.*" />
+			</ItemGroup>
+			<Copy SourceFiles="@(AssetsFiles)" OverwriteReadOnlyFiles="true" SkipUnchangedFiles="true" DestinationFiles="@(AssetsFiles->'$(OutDir)Assets/%(RecursiveDir)%(Filename)%(Extension)')" />
+			<Copy SourceFiles="@(ToBinFiles)" OverwriteReadOnlyFiles="true" SkipUnchangedFiles="true" DestinationFiles="@(ToBinFiles->'$(OutDir)%(RecursiveDir)%(Filename)%(Extension)')" />
+			<Copy SourceFiles="@(ToDataFiles)" OverwriteReadOnlyFiles="true" SkipUnchangedFiles="true" DestinationFiles="@(ToDataFiles->'$(OutDir)AppData/%(RecursiveDir)%(Filename)%(Extension)')" />
+		</Target>
+
+		<UsingTask TaskName="GenerateBuildVersion" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+			<ParameterGroup>
+				<OutputPath ParameterType="System.String" Required="true" />
+			</ParameterGroup>
+			<Task>
+				<Using Namespace="System.IO" />
+				<Code Type="Fragment" Language="cs"><![CDATA[
+	var now = DateTime.Now;
+	var major = now.Year - 1999;
+	var day   = now.DayOfYear.ToString("000");
+	var time  = $"{now.Hour}{now.Minute:00}";
+	var code  = $"namespace AppZC {{ internal static class BuildVersion {{ internal const string Value = \"{major}.{day}.{time}\"; }} }}";
+	Directory.CreateDirectory(Path.GetDirectoryName(OutputPath)!);
+	File.WriteAllText(OutputPath, code);
+				]]></Code>
+			</Task>
+		</UsingTask>
+
+		<Target Name="GenerateBuildVersionFile" BeforeTargets="BeforeBuild">
+			<GenerateBuildVersion OutputPath="$(ProjectDir)Ext/BuildVersion.cs" />
+		</Target>
+
+	</Project>
