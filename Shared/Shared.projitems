@@ -38,7 +38,6 @@
     <Compile Include="$(MSBuildThisFileDirectory)Services\MesIntegrationService.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\PlcRecordRepository.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\PlcService.cs" />
-    <Compile Include="$(MSBuildThisFileDirectory)Services\PrinterApp.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\ServiceBootstrapper.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\SplitTableRepository.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)Services\TraceFileStorage.cs" />

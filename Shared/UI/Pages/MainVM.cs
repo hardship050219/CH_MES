@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Windows.Media;
 using System.Windows.Threading;
 using AppZC.Configs;
@@ -62,13 +63,54 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 	// ════════════════════════════════════════════════════════
 	// 料号切换（MES_Station 专属）
 	// ════════════════════════════════════════════════════════
-	public List<string> Stands { get; } = ["一号台架", "二号台架"];
-	public partial string SelectedStand { get; set; } = "一号台架";
+	public List<string> Stands { get; } = ["料号1", "料号2"];
+	public partial string SelectedStand { get; set; }
+
+	partial void OnSelectedStandChanged(string value)
+	{
+		var d900Value = value == "料号2" ? (short)2 : (short)1;
+		var plc = App.CurrentApp?.Plc;
+		if (plc != null)
+		{
+			plc.WriteD900(d900Value);
+			AppendLog($"切换到 {value} → D900={d900Value}");
+		}
+		SaveLastMaterial(d900Value);
+	}
+
+	private static void SaveLastMaterial(short value)
+	{
+		try
+		{
+			var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "last-material.json");
+			File.WriteAllText(path, $"{{\"value\":{value}}}");
+		}
+		catch { /* 保存失败不影响主流程 */ }
+	}
+
+	private static short LoadLastMaterial()
+	{
+		try
+		{
+			var path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "last-material.json");
+			if (!File.Exists(path)) return 1;
+			var json = File.ReadAllText(path);
+			var obj = Newtonsoft.Json.JsonConvert.DeserializeAnonymousType(json, new { value = 1 });
+			return obj?.value == 2 ? (short)2 : (short)1;
+		}
+		catch { return 1; }
+	}
 
 	public partial double Press1 { get; set; }
 	public partial double Press2 { get; set; }
 	public partial double Press3 { get; set; }
 	public partial double Press4 { get; set; }
+
+	// ── 拉力实时值 / 设定值 ──
+	public partial float LeftTensionActual { get; set; }   // D114
+	public partial float LeftTensionSet { get; set; }      // D2000
+	public partial float RightTensionActual { get; set; }  // D214
+	public partial float RightTensionSet { get; set; }     // D2002
 #endif
 
 	// ════════════════════════════════════════════════════════
@@ -105,7 +147,7 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 	}
 
 #if MES_STATION
-	/// <summary>台架复位（MES_Station 专属）</summary>
+	/// <summary>台架复位（MES_Station 专属）— 确认后向 D904 写 1</summary>
 	public void @ResetStand()
 	{
 		var result = MessageBox.Show(
@@ -116,8 +158,8 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 
 		if (result == MessageBoxResult.Yes)
 		{
-			// TODO: 后续添加复位任务
-			AppendLog("台架复位已确认");
+			App.CurrentApp?.Plc?.WriteD904();
+			AppendLog("台架复位已确认 → D904=1");
 		}
 	}
 #endif
@@ -188,6 +230,7 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 
 #if MES_STATION
 		IsMesStationMode = true;
+		SelectedStand = LoadLastMaterial() == 2 ? "料号2" : "料号1";
 #endif
 
 		// ── MES 事件 ──
@@ -243,6 +286,22 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 			Press2 = plcStruct.压力值2;
 			Press3 = plcStruct.压力值3;
 			Press4 = plcStruct.压力值4;
+			if (PlcConnected)
+			{
+				try
+				{
+					var client = App.CurrentApp.Plc.PlcClient;
+					var r1 = client.ReadFloat("D114");
+					var r2 = client.ReadFloat("D2000");
+					var r3 = client.ReadFloat("D214");
+					var r4 = client.ReadFloat("D2002");
+					if (r1.IsSuccess) LeftTensionActual = r1.Content;
+					if (r2.IsSuccess) LeftTensionSet = r2.Content;
+					if (r3.IsSuccess) RightTensionActual = r3.Content;
+					if (r4.IsSuccess) RightTensionSet = r4.Content;
+				}
+				catch { }
+			}
 #endif
 			UpdateFlow();
 		};

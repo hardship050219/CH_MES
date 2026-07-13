@@ -13,7 +13,7 @@ public class AppConfig : ConfigBase
 	public JObject? GarnetServer { get; set; }
 
 	/// <summary>业务日志存储路径（D盘），如果为空则使用默认路径 D:/Logs</summary>
-	public string? LogPath { get; set; }
+	public string? LogPath { get; set; } = "D:\\Logs";
 
 	// ── PLC ──
 	public string PlcIpAddress { get; set; } = "192.168.250.1";

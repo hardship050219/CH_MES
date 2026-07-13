@@ -97,7 +97,7 @@ public partial class PlcStruct
 			: new ZC.Result<bool> { Value = true };
 	}
 
-	/// <summary>通过 HSL 读取整个点位组并反序列化</summary>
+	/// <summary>通过 HSL 读取整个点位组（逐个点位读取，保证字节序正确）</summary>
 	public ZC.Result<bool> ReadPointGroupWithHsl(OmronFinsNet plcClient, string groupName)
 	{
 		if (plcClient == null) return ZC.Result.Err<bool>("plcClient 为空");
@@ -107,21 +107,18 @@ public partial class PlcStruct
 		    member is not IBinaryPointGroupInfo groupInfo)
 			return ZC.Result.Err<bool>($"未找到点位组: {groupName}");
 
-		if (string.IsNullOrWhiteSpace(groupInfo.SrcAddress))
-			return ZC.Result.Err<bool>($"点位组未配置 SrcAddress: {groupName}");
+		// 遍历组内所有点位，逐点用 ReadPointWithHsl 读取（字节序由 HSL 处理）
+		foreach (var kv in StructInfo.Members)
+		{
+			if (kv.Value is not IBinaryPointInfo pointInfo) continue;
+			if (pointInfo.Offset < groupInfo.Start || pointInfo.Offset >= groupInfo.End)
+				continue;
 
-		var byteLength = groupInfo.ByteLength;
-		if (byteLength <= 0)
-			return ZC.Result.Err<bool>($"点位组 ByteLength 非法: {byteLength}");
+			var pointResult = ReadPointWithHsl(plcClient, kv.Key.ToString());
+			if (pointResult.IsError())
+				return pointResult;
+		}
 
-		var wordCount = (ushort)((byteLength + 1) / 2);
-		var hslResult = plcClient.Read(groupInfo.SrcAddress, wordCount);
-		if (!hslResult.IsSuccess || hslResult.Content == null)
-			return ZC.Result.Err<bool>($"读取失败: {hslResult.Message}");
-
-		var dr = DeserializePointGroup(groupInfo.Id, hslResult.Content, groupInfo.ByteFormat);
-		return dr.IsError()
-			? ZC.Result.Err<bool>($"解析失败: {dr.Message}")
-			: new ZC.Result<bool> { Value = true };
+		return new ZC.Result<bool> { Value = true };
 	}
 }

@@ -11,7 +11,7 @@
         WindowStartupLocation="CenterScreen"
         WindowState="Normal"
         Icon="Assets/Images/logo.ico"
-        Width="1280" Height="720"
+        Width="1920" Height="1080"
         UseLayoutRounding="True"
         RenderOptions.BitmapScalingMode="HighQuality"
         ShowTitleBar="False"

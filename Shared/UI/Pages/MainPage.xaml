@@ -12,7 +12,6 @@
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
@@ -85,130 +84,183 @@
         </Border>
 
         <!-- ══════════════════════════════════════════ -->
-        <!-- ② MES 参数面板 -->
+        <!-- ② MES 参数 + 料号信息 — 并排 (MES左 / 料号右) -->
         <!-- ══════════════════════════════════════════ -->
-        <Border Grid.Row="1" CornerRadius="6" Padding="10,8" Margin="0,0,0,10"
-                Background="{DynamicResource MahApps.Brushes.Gray10}">
-            <StackPanel>
-                <TextBlock Text="MES 参数" FontSize="11" Foreground="Gray" Margin="0,0,0,4"/>
-                <UniformGrid Columns="4">
-                    <!-- 行1 -->
-                    <StackPanel Margin="2">
-                        <TextBlock Text="派工单号" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding DispatchNo}" FontSize="12" FontWeight="SemiBold"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="物料号" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding MaterialNo}" FontSize="12" FontWeight="SemiBold"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="工序" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding ProcessCode}" FontSize="12" FontWeight="SemiBold"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="订单号" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding OrderNo}" FontSize="12" FontWeight="SemiBold"/>
-                    </StackPanel>
-                    <!-- 行2 -->
-                    <StackPanel Margin="2">
-                        <TextBlock Text="设备编号" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding EquipmentCode}" FontSize="12" FontWeight="SemiBold"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="操作员" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding OperatorNo}" FontSize="12" FontWeight="SemiBold"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="当前条码" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding CurrentSN}" FontSize="12" FontWeight="SemiBold"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="工站" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding StationInfo}" FontSize="12" FontWeight="SemiBold"/>
-                    </StackPanel>
-                    <!-- 行3 -->
-                    <StackPanel Margin="2">
-                        <TextBlock Text="MES环境" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding MesEnv}" FontSize="12"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="线体类型" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding LineType}" FontSize="12"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="厂商代码" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding ReportVendor}" FontSize="12"/>
-                    </StackPanel>
-                    <StackPanel Margin="2">
-                        <TextBlock Text="失败重试" FontSize="10" Foreground="{Binding FailedCountBrush}"/>
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding FailedCount}" FontSize="12" FontWeight="SemiBold"
-                                       Foreground="{Binding FailedCountBrush}"/>
-                            <TextBlock Text=" 条" FontSize="12" Foreground="{Binding FailedCountBrush}"/>
+        <Grid Grid.Row="1" Margin="0,0,0,10" MinHeight="200">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- 左：MES 参数 -->
+            <Border Grid.Column="0" CornerRadius="6" Padding="10,8" Margin="0,0,6,0"
+                    Background="{DynamicResource MahApps.Brushes.Gray10}">
+                <StackPanel>
+                    <TextBlock Text="MES 参数" FontSize="13" Foreground="Gray" Margin="0,0,0,4"/>
+                    <UniformGrid Columns="4">
+                        <!-- 行1 -->
+                        <StackPanel Margin="2">
+                            <TextBlock Text="派工单号" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding DispatchNo}" FontSize="14" FontWeight="SemiBold"/>
                         </StackPanel>
-                    </StackPanel>
-                </UniformGrid>
-            </StackPanel>
-        </Border>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="物料号" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding MaterialNo}" FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="工序" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding ProcessCode}" FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="订单号" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding OrderNo}" FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <!-- 行2 -->
+                        <StackPanel Margin="2">
+                            <TextBlock Text="设备编号" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding EquipmentCode}" FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="操作员" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding OperatorNo}" FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="当前条码" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding CurrentSN}" FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="工站" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding StationInfo}" FontSize="14" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <!-- 行3 -->
+                        <StackPanel Margin="2">
+                            <TextBlock Text="MES环境" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding MesEnv}" FontSize="14"/>
+                        </StackPanel>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="线体类型" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding LineType}" FontSize="14"/>
+                        </StackPanel>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="厂商代码" FontSize="12" Foreground="Gray"/>
+                            <TextBlock Text="{Binding ReportVendor}" FontSize="14"/>
+                        </StackPanel>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="失败重试" FontSize="12" Foreground="{Binding FailedCountBrush}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="{Binding FailedCount}" FontSize="14" FontWeight="SemiBold"
+                                           Foreground="{Binding FailedCountBrush}"/>
+                                <TextBlock Text=" 条" FontSize="14" Foreground="{Binding FailedCountBrush}"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </UniformGrid>
+                </StackPanel>
+            </Border>
+
+            <!-- 右：料号信息（仅 MES_Station 可见） -->
+            <Border Grid.Column="1" CornerRadius="6" Padding="10,8"
+                    Background="{DynamicResource MahApps.Brushes.Gray10}">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsMesStationMode}" Value="True">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <StackPanel>
+                    <TextBlock Text="料号信息" FontSize="13" Foreground="Gray" Margin="0,0,0,16"/>
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="选择料号:" FontSize="14"
+                                   VerticalAlignment="Center" Margin="0,0,8,0"/>
+                        <ComboBox Grid.Column="1" ItemsSource="{Binding Stands}"
+                                  SelectedItem="{Binding SelectedStand}"
+                                  Width="120" HorizontalAlignment="Left"/>
+                        <Button Grid.Column="2" Content="复位" FontSize="14"
+                                Width="80" Height="30" Padding="0" Margin="8,0,0,0"
+                                Style="{StaticResource MahApps.Styles.Button}"
+                                Command="{Binding ResetStandCommand}"/>
+                    </Grid>
+                    <Grid Margin="0,0,0,14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                            <TextBlock Text="左拉力" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding LeftTensionActual, StringFormat=N3}" FontSize="14"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                            <TextBlock Text="设定值" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding LeftTensionSet, StringFormat=N3}" FontSize="14"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                            <TextBlock Text="右拉力" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding RightTensionActual, StringFormat=N3}" FontSize="14"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                            <TextBlock Text="设定值" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding RightTensionSet, StringFormat=N3}" FontSize="14"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="拉力最大值" FontSize="13" Foreground="Gray" Margin="0,0,0,8"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                            <TextBlock Text="拉力1" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Press1, StringFormat=N3}" FontSize="16"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                            <TextBlock Text="拉力2" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Press2, StringFormat=N3}" FontSize="16"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                            <TextBlock Text="拉力3" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Press3, StringFormat=N3}" FontSize="16"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                            <TextBlock Text="拉力4" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Press4, StringFormat=N3}" FontSize="16"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
 
         <!-- ══════════════════════════════════════════ -->
-        <!-- ③ 台架信息（MES_Station 专属） -->
+        <!-- ③ PLC 状态条 -->
         <!-- ══════════════════════════════════════════ -->
         <Border Grid.Row="2" CornerRadius="6" Padding="10,8" Margin="0,0,0,10"
-                Background="{DynamicResource MahApps.Brushes.Gray10}">
-            <Border.Style>
-                <Style TargetType="Border">
-                    <Setter Property="Visibility" Value="Collapsed"/>
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding IsMesStationMode}" Value="True">
-                            <Setter Property="Visibility" Value="Visible"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </Border.Style>
-            <StackPanel>
-                <TextBlock Text="台架信息" FontSize="11" Foreground="Gray" Margin="0,0,0,4"/>
-                <Grid Margin="0,0,0,6">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <TextBlock Grid.Column="0" Text="选择台架:" FontSize="12"
-                               VerticalAlignment="Center" Margin="0,0,8,0"/>
-                    <ComboBox Grid.Column="1" ItemsSource="{Binding Stands}"
-                              SelectedItem="{Binding SelectedStand}"
-                              Width="120" HorizontalAlignment="Left"/>
-                    <Button Grid.Column="2" Content="复位" FontSize="12"
-                            Width="60" Height="28" Padding="0" Margin="12,0,0,0"
-                            Style="{StaticResource MahApps.Styles.Button}"
-                            Command="{Binding ResetStandCommand}"/>
-                </Grid>
-                <StackPanel Orientation="Horizontal">
-                    <StackPanel Margin="0,0,16,0" MinWidth="60">
-                        <TextBlock Text="拉力 1" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding Press1, StringFormat=N3}" FontSize="16" FontWeight="Bold"/>
-                    </StackPanel>
-                    <StackPanel Margin="0,0,16,0" MinWidth="60">
-                        <TextBlock Text="拉力 2" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding Press2, StringFormat=N3}" FontSize="16" FontWeight="Bold"/>
-                    </StackPanel>
-                    <StackPanel Margin="0,0,16,0" MinWidth="60">
-                        <TextBlock Text="拉力 3" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding Press3, StringFormat=N3}" FontSize="16" FontWeight="Bold"/>
-                    </StackPanel>
-                    <StackPanel MinWidth="60">
-                        <TextBlock Text="拉力 4" FontSize="10" Foreground="Gray"/>
-                        <TextBlock Text="{Binding Press4, StringFormat=N3}" FontSize="16" FontWeight="Bold"/>
-                    </StackPanel>
-                </StackPanel>
-            </StackPanel>
-        </Border>
-
-        <!-- ══════════════════════════════════════════ -->
-        <!-- ④ PLC 状态条 -->
-        <!-- ══════════════════════════════════════════ -->
-        <Border Grid.Row="3" CornerRadius="6" Padding="10,8" Margin="0,0,0,10"
                 Background="{DynamicResource MahApps.Brushes.Gray10}">
             <StackPanel Orientation="Horizontal">
                 <!-- PLC 连接 -->
@@ -235,9 +287,9 @@
         </Border>
 
         <!-- ══════════════════════════════════════════ -->
-        <!-- ⑤ 日志 -->
+        <!-- ④ 日志 -->
         <!-- ══════════════════════════════════════════ -->
-        <Border Grid.Row="4" CornerRadius="6" Padding="6"
+        <Border Grid.Row="3" CornerRadius="6" Padding="6"
                 Background="{DynamicResource MahApps.Brushes.Gray10}">
             <Grid>
                 <Grid.RowDefinitions>

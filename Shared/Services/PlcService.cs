@@ -8,13 +8,13 @@ using NLog;
 namespace AppZC.Services;
 
 /// <summary>
-/// PLC 通讯服务 — 轮询 D1000 状态 + D1002-D1008 压力值，驱动扫码→检测→报工流程。
+/// PLC 通讯服务 — 轮询 D1000-D1020 点位组，驱动扫码→检测→报工流程。
 ///
 /// 状态机:
 ///   D1000=0 → 等待扫码，触发 ReadyForScan 事件
 ///   D1000=1 → 扫码OK（上位机已写入），等待 PLC 检测完成
-///   D1000=2 → 产品OK，读取压力值，触发 ResultReady
-///   D1000=3 → 产品NG，读取压力值，触发 ResultReady
+///   D1000=2 → 产品OK，触发 ResultReady
+///   D1000=3 → 产品NG，触发 ResultReady
 /// </summary>
 [ObservableObject, AddToIOC(Lifetime = LifetimeType.Singleton)]
 public partial class PlcService : IBackgroundService, IDisposable
@@ -103,6 +103,38 @@ public partial class PlcService : IBackgroundService, IDisposable
 		}
 	}
 
+	/// <summary>向 PLC D900 写入值（料号选择：1=料号1, 2=料号2）</summary>
+	public void WriteD900(short value)
+	{
+		if (PlcClient == null || connectResult?.IsSuccess != true)
+		{
+			_logger.Warn("PLC 未连接，无法写入 D900");
+			return;
+		}
+
+		var result = PlcClient.Write("D900", value);
+		if (result.IsSuccess)
+			_logger.Info("PLC 写入 D900={0} 成功", value);
+		else
+			_logger.Error("PLC 写入 D900={0} 失败: {1}", value, result.Message);
+	}
+
+	/// <summary>向 PLC D904 写入 1（台架复位）</summary>
+	public void WriteD904()
+	{
+		if (PlcClient == null || connectResult?.IsSuccess != true)
+		{
+			_logger.Warn("PLC 未连接，无法写入 D904");
+			return;
+		}
+
+		var result = PlcClient.Write("D904", (short)1);
+		if (result.IsSuccess)
+			_logger.Info("PLC 写入 D904=1（台架复位）成功");
+		else
+			_logger.Error("PLC 写入 D904=1 失败: {0}", result.Message);
+	}
+
 	// ════════════════════════════════════════════════════════════
 	// 公开方法 — 写入扫码OK
 	// ════════════════════════════════════════════════════════════
@@ -183,16 +215,27 @@ public partial class PlcService : IBackgroundService, IDisposable
 					_logger.Info("PLC 重连成功！");
 				}
 
-				// ── 读取 D1000 状态 ──
-				var statusResult = PlcClient.ReadInt16("D1000");
-				if (!statusResult.IsSuccess)
+				// ── HSL 批量读取 D1000-D1016（17 字） ──
+				var read = PlcClient.Read("D1000", 17);
+				if (!read.IsSuccess || read.Content == null)
 				{
-					_logger.Warn("读取状态控制失败: {0}", statusResult.Message);
+					_logger.Warn("批量读取失败: {0}", read.Message);
 					await Task.Delay(AppConfig.PlcPollingIntervalMs, ct);
 					continue;
 				}
 
-				ReadStruct.状态控制 = statusResult.Content;
+				// 手动解析给 PlcStruct 赋值
+				var buf = read.Content;
+				ReadStruct.状态控制   = (short)((buf[0]  << 8) | buf[1]);   // D1000
+				ReadStruct.压力值1    = ReadBigEndianFloat(buf, 4);          // D1002-D1003
+				ReadStruct.压力值2    = ReadBigEndianFloat(buf, 8);          // D1004-D1005
+				ReadStruct.压力值3    = ReadBigEndianFloat(buf, 12);         // D1006-D1007
+				ReadStruct.压力值4    = ReadBigEndianFloat(buf, 16);         // D1008-D1009
+				ReadStruct.压力值OK1  = (short)((buf[20] << 8) | buf[21]);  // D1010
+				ReadStruct.压力值OK2  = (short)((buf[24] << 8) | buf[25]);  // D1012
+				ReadStruct.压力值OK3  = (short)((buf[28] << 8) | buf[29]);  // D1014
+				ReadStruct.压力值OK4  = (short)((buf[32] << 8) | buf[33]);  // D1016
+
 				var status = ReadStruct.状态控制;
 				if (status != _lastStatus)
 				{
@@ -208,12 +251,7 @@ public partial class PlcService : IBackgroundService, IDisposable
 
 						case 2:
 						case 3:
-							// 检测完成 — 读取压力值和OK标志
-							ReadPressureValues();
-							ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值OK1));
-							ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值OK2));
-							ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值OK3));
-							ReadStruct.ReadPointWithHsl(PlcClient, nameof(PlcStruct.压力值OK4));
+							// 检测完成 — 点位组已包含压力值和OK标志
 							var pressures = new[]
 							{
 								ReadStruct.压力值1, ReadStruct.压力值2,
@@ -251,24 +289,17 @@ public partial class PlcService : IBackgroundService, IDisposable
 		}
 	}
 
-	/// <summary>读取 D1002-D1008 四个压力值</summary>
-	private void ReadPressureValues()
+	/// <summary>FINS 大端字序转小端 float：每个字内字节交换
+	/// FINS raw [Hn,Ln, Hn+1,Ln+1] → [Ln,Hn, Ln+1,Hn+1]</summary>
+	private static float ReadBigEndianFloat(byte[] buffer, int offset)
 	{
-		var readresult1 = PlcClient.ReadFloat("D1002");
-		var readresult2 = PlcClient.ReadFloat("D1004");
-		var readresult3 = PlcClient.ReadFloat("D1006");
-		var readresult4 = PlcClient.ReadFloat("D1008");
-		var readresult5 = PlcClient.ReadInt16("D1010");
-		var readresult6 = PlcClient.ReadInt16("D1012");
-		var readresult7 = PlcClient.ReadInt16("D1014");
-		var readresult8 = PlcClient.ReadInt16("D1016");
-		ReadStruct.压力值1 = readresult1.Content;
-		ReadStruct.压力值2 = readresult2.Content;
-		ReadStruct.压力值3 = readresult3.Content;
-		ReadStruct.压力值4 = readresult4.Content;
-		ReadStruct.压力值OK1 = readresult5.Content;
-		ReadStruct.压力值OK2 = readresult6.Content;
-		ReadStruct.压力值OK3 = readresult7.Content;
-		ReadStruct.压力值OK4 = readresult8.Content;
+		if (!BitConverter.IsLittleEndian)
+			return BitConverter.ToSingle(buffer, offset);
+		var bytes = new byte[4];
+		bytes[0] = buffer[offset + 1];
+		bytes[1] = buffer[offset + 0];
+		bytes[2] = buffer[offset + 3];
+		bytes[3] = buffer[offset + 2];
+		return BitConverter.ToSingle(bytes, 0);
 	}
 }
