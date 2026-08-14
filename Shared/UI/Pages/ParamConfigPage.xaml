@@ -1,0 +1,165 @@
+<ui:UiView x:Class="AppZC.UI.Pages.ParamConfigPage"
+           xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+           xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+           xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+           xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+           xmlns:ui="clr-namespace:ZC.UI"
+           xmlns:pages="clr-namespace:AppZC.UI.Pages"
+           Padding="32,24"
+           mc:Ignorable="d"
+           d:DataContext="{d:DesignInstance pages:ParamConfigVM}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- 标题栏 -->
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,24">
+            <TextBlock Text="参数配置" FontSize="18" FontWeight="Bold"
+                       VerticalAlignment="Center" Margin="0,0,16,0"/>
+            <TextBlock FontSize="12" VerticalAlignment="Center">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Text" Value="🔒 已锁定"/>
+                        <Setter Property="Foreground" Value="Gray"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsUnlocked}" Value="True">
+                                <Setter Property="Text" Value="🔓 编辑中"/>
+                                <Setter Property="Foreground" Value="#27AE60"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <TextBlock FontSize="12" Foreground="Gray" VerticalAlignment="Center"
+                       Margin="8,0,0,0">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Setter Property="Text" Value="PLC 未连接"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding PlcConnected}" Value="True">
+                                <Setter Property="Text" Value="PLC 已连接"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+        </StackPanel>
+
+        <!-- 主体 -->
+        <Border Grid.Row="1" CornerRadius="8" Padding="24,20"
+                Background="{DynamicResource MahApps.Brushes.Gray10}"
+                MaxWidth="660" VerticalAlignment="Top">
+            <StackPanel>
+                <Border CornerRadius="4" Padding="16,12" Margin="0,0,0,20"
+                        Background="{DynamicResource MahApps.Brushes.Gray8}">
+                    <UniformGrid Columns="2">
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="OK 总数 (D10)" FontSize="12" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding OkTotal}" FontSize="26" FontWeight="Bold"
+                                       Foreground="#27AE60" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel HorizontalAlignment="Center">
+                            <TextBlock Text="NG 总数" FontSize="12" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding NgTotal}" FontSize="26" FontWeight="Bold"
+                                       Foreground="#E74C3C" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </UniformGrid>
+                </Border>
+
+                <UniformGrid Columns="2" Margin="0,0,0,20">
+                    <Border CornerRadius="4" Padding="14,12" Margin="0,0,8,0"
+                            Background="{DynamicResource MahApps.Brushes.Gray8}">
+                        <StackPanel>
+                            <TextBlock Text="料号1" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <TextBlock Text="左拉力设定值 (D2000)" FontSize="13" Margin="0,0,0,6"/>
+                            <TextBox Text="{Binding Material1LeftSetEdit, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"
+                                     FontSize="16" Height="32" Padding="4,2"
+                                     IsEnabled="{Binding IsUnlocked}"
+                                     TextAlignment="Center" Margin="0,0,0,14"/>
+                            <TextBlock Text="右拉力设定值 (D2002)" FontSize="13" Margin="0,0,0,6"/>
+                            <TextBox Text="{Binding Material1RightSetEdit, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"
+                                     FontSize="16" Height="32" Padding="4,2"
+                                     IsEnabled="{Binding IsUnlocked}"
+                                     TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border CornerRadius="4" Padding="14,12" Margin="8,0,0,0"
+                            Background="{DynamicResource MahApps.Brushes.Gray8}">
+                        <StackPanel>
+                            <TextBlock Text="料号2" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,12"/>
+                            <TextBlock Text="左拉力设定值 (D2004)" FontSize="13" Margin="0,0,0,6"/>
+                            <TextBox Text="{Binding Material2LeftSetEdit, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"
+                                     FontSize="16" Height="32" Padding="4,2"
+                                     IsEnabled="{Binding IsUnlocked}"
+                                     TextAlignment="Center" Margin="0,0,0,14"/>
+                            <TextBlock Text="右拉力设定值 (D2006)" FontSize="13" Margin="0,0,0,6"/>
+                            <TextBox Text="{Binding Material2RightSetEdit, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"
+                                     FontSize="16" Height="32" Padding="4,2"
+                                     IsEnabled="{Binding IsUnlocked}"
+                                     TextAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                </UniformGrid>
+
+                <!-- MES 屏蔽 -->
+                <Border CornerRadius="4" Padding="12,10"
+                        Margin="0,0,0,24"
+                        Background="{DynamicResource MahApps.Brushes.Gray8}">
+                    <CheckBox Content="MES 屏蔽（开启写 D902=1，关闭写 D902=0）"
+                              IsChecked="{Binding MesShield}"
+                              IsEnabled="{Binding IsUnlocked}"
+                              FontSize="13"/>
+                </Border>
+
+                <!-- 操作按钮 -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                    <!-- 未解锁 -->
+                    <Button Content="🔓 解锁编辑"
+                            Width="100" Height="36" Padding="0"
+                            FontFamily="Microsoft YaHei" FontWeight="Normal"
+                            Command="{Binding UnlockCommand}">
+                        <Button.Style>
+                            <Style TargetType="Button" BasedOn="{StaticResource MahApps.Styles.Button}">
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsUnlocked}" Value="True">
+                                        <Setter Property="Visibility" Value="Collapsed"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Button.Style>
+                    </Button>
+
+                    <!-- 已解锁 -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                        <StackPanel.Style>
+                            <Style TargetType="StackPanel">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsUnlocked}" Value="True">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </StackPanel.Style>
+
+                        <Button Content="✅ 确认写入" Width="100" Height="36"
+                                Padding="0" Margin="0,0,16,0"
+                                FontFamily="Microsoft YaHei" FontWeight="Normal"
+                                Style="{StaticResource MahApps.Styles.Button}"
+                                Command="{Binding ConfirmCommand}"/>
+                        <Button Content="❌ 取消" Width="80" Height="36"
+                                Padding="0"
+                                FontFamily="Microsoft YaHei" FontWeight="Normal"
+                                Style="{StaticResource MahApps.Styles.Button}"
+                                Command="{Binding CancelCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</ui:UiView>

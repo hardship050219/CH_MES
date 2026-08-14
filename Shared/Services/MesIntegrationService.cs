@@ -288,13 +288,14 @@ public class MesIntegrationService : IBackgroundService, IDisposable
 			
 		};
 
-		// 按配置的 attrName 填入拉力值（attrName 已含单位）
-		for (var i = 0; i < _config.TensionAttrNames.Length && i < tensionValues.Length; i++)
-		{
-			var idx = i + 1;
-			checkData.SetAttrName(idx, _config.TensionAttrNames[i]);
-			checkData.SetAttrValue(idx, tensionValues[i].ToString("F6"));
-		}
+		// 拉力1-4沿用原有槽位，料号2的拉力5-8使用扩展槽位12-15。
+		var baseTensionCount = Math.Min(4, tensionValues.Length);
+		for (var i = 0; i < baseTensionCount; i++)
+			SetTensionCheckData(checkData, i + 1, i, tensionValues[i]);
+
+		var extendedTensionCount = Math.Min(8, tensionValues.Length);
+		for (var i = 4; i < extendedTensionCount; i++)
+			SetTensionCheckData(checkData, 12 + i - 4, i, tensionValues[i]);
 
 		// 报工时间、条码、操作人员
 		checkData.SetAttrName(5, "报工时间");
@@ -304,17 +305,16 @@ public class MesIntegrationService : IBackgroundService, IDisposable
 		checkData.SetAttrName(7, "操作人员");
 		checkData.SetAttrValue(7, _currentOrder?.OperatorNo);
 
-		// 各拉力值 OK/NG 判定（来自 PLC）
-		if (tensionOkFlags != null && tensionOkFlags.Length >= 4)
+		// 拉力1-4结果沿用槽位8-11；料号2的拉力5-8结果使用槽位16-19。
+		if (tensionOkFlags != null)
 		{
-			checkData.SetAttrName(8, "拉力值1(OK/NG)");
-			checkData.SetAttrValue(8, tensionOkFlags[0] ? "OK" : "NG");
-			checkData.SetAttrName(9, "拉力值2(OK/NG)");
-			checkData.SetAttrValue(9, tensionOkFlags[1] ? "OK" : "NG");
-			checkData.SetAttrName(10, "拉力值3(OK/NG)");
-			checkData.SetAttrValue(10, tensionOkFlags[2] ? "OK" : "NG");
-			checkData.SetAttrName(11, "拉力值4(OK/NG)");
-			checkData.SetAttrValue(11, tensionOkFlags[3] ? "OK" : "NG");
+			var baseResultCount = Math.Min(4, tensionOkFlags.Length);
+			for (var i = 0; i < baseResultCount; i++)
+				SetTensionResultCheckData(checkData, 8 + i, i, tensionOkFlags[i]);
+
+			var extendedResultCount = Math.Min(8, tensionOkFlags.Length);
+			for (var i = 4; i < extendedResultCount; i++)
+				SetTensionResultCheckData(checkData, 16 + i - 4, i, tensionOkFlags[i]);
 		}
 
 		// ── 构建请求 ──
@@ -378,6 +378,21 @@ public class MesIntegrationService : IBackgroundService, IDisposable
 		return (ok, msg);
 	}
 
+	private void SetTensionCheckData(CheckData checkData, int slot, int tensionIndex, float value)
+	{
+		var attrName = tensionIndex < _config.TensionAttrNames.Length
+			? _config.TensionAttrNames[tensionIndex]
+			: $"拉力值{tensionIndex + 1}(N)";
+		checkData.SetAttrName(slot, attrName);
+		checkData.SetAttrValue(slot, value.ToString("F6"));
+	}
+
+	private static void SetTensionResultCheckData(CheckData checkData, int slot, int tensionIndex, bool isOk)
+	{
+		checkData.SetAttrName(slot, $"拉力值{tensionIndex + 1}(OK/NG)");
+		checkData.SetAttrValue(slot, isOk ? "OK" : "NG");
+	}
+
 	/// <summary>保存生产检测结果到数据库</summary>
 	private void SaveProductionResult(string sn, float[] pressures, bool isOk, bool reported)
 	{
@@ -392,10 +407,15 @@ public class MesIntegrationService : IBackgroundService, IDisposable
 				OperatorNo = _currentOrder?.OperatorNo ?? "-",
 				StationCode = _config.StationCode,
 				CheckResult = isOk ? "OK" : "NG",
+				TensionCount = Math.Min(8, pressures.Length),
 				Pressure1 = pressures.Length > 0 ? pressures[0] : 0,
 				Pressure2 = pressures.Length > 1 ? pressures[1] : 0,
 				Pressure3 = pressures.Length > 2 ? pressures[2] : 0,
 				Pressure4 = pressures.Length > 3 ? pressures[3] : 0,
+				Pressure5 = pressures.Length > 4 ? pressures[4] : 0,
+				Pressure6 = pressures.Length > 5 ? pressures[5] : 0,
+				Pressure7 = pressures.Length > 6 ? pressures[6] : 0,
+				Pressure8 = pressures.Length > 7 ? pressures[7] : 0,
 				ReportedToMes = reported,
 				CreatedAt = DateTime.Now,
 			};

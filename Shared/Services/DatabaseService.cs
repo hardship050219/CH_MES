@@ -80,9 +80,10 @@ public class DatabaseService : IDisposable
 			if (!Client.DbMaintenance.IsAnyTable("dispatch_orders", false))
 				Client.CodeFirst.InitTables<AppZC.Models.DB.DispatchOrder>();
 
-			// production_results 表
-			if (!Client.DbMaintenance.IsAnyTable("production_results", false))
-				Client.CodeFirst.InitTables<AppZC.Models.DB.ProductionResult>();
+			// production_results 表同时执行结构同步，为现有数据库补齐新增检测列。
+			Client.CodeFirst.InitTables<AppZC.Models.DB.ProductionResult>();
+			Client.Ado.ExecuteCommand(
+				"UPDATE production_results SET TensionCount = 4 WHERE TensionCount IS NULL OR TensionCount = 0");
 
 			// 分表维护：创建当月 + 下月，删除超过 4 个月的旧表
 			RunSplitTableMaintenance();

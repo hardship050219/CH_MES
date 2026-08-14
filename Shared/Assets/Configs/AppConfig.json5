@@ -16,7 +16,7 @@
   "LogPath": null,
   "PlcIpAddress": "127.0.0.1",
   "PlcPort": 2000,
-  "PlcPollingIntervalMs": 300,
+  "PlcPollingIntervalMs": 200,
   "PlcReconnectIntervalMs": 5000,
   "MesEnvironment": "Test",
   "MesProductionUrl": "http://mes.kshg.com/",
@@ -41,7 +41,11 @@
     "拉力值1N",
     "拉力值2N",
     "拉力值3N",
-    "拉力值4N"
+    "拉力值4N",
+    "拉力值5N",
+    "拉力值6N",
+    "拉力值7N",
+    "拉力值8N"
   ],
   "EnableDefectReport": false,
   "DefectCode": "",

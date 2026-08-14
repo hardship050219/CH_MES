@@ -21,10 +21,10 @@ namespace AppZC.Ext.BinStructs;
 /// </summary>
 [ObservableObject]
 [AddToIOC(Lifetime = LifetimeType.Singleton)]
-[BinaryStruct(Length = 10, LengthUnit = 2,
+[BinaryStruct(Length = 33, LengthUnit = 2,
 	DefaultWriter = nameof(ReadWriteConnection), DefaultReader = nameof(ReadWriteConnection))]
 
-[BinaryPointGroup(Name = "Main", Start = 1000, End = 1020, Points = ["*"], SrcAddress = "D1000")]
+[BinaryPointGroup(Name = "Main", Start = 1000, End = 1033, Points = ["*"], SrcAddress = "D1000")]
 public partial class PlcStruct
 {
 	public IBinaryReadWriteConnection ReadWriteConnection = null!;
@@ -53,21 +53,53 @@ public partial class PlcStruct
 	[BinaryPoint(Offset = 1008, SrcAddress = "D1008", ByteLength = 4, Description = "压力值4")]
 	public partial float 压力值4 { get; set; }
 	
-	/// <summary>D1002-D1003: 压力值1 (float)</summary>
-	[BinaryPoint(Offset = 1010, SrcAddress = "D1010", ByteLength = 2, Description = "压力值OK1")]
-	public partial float 压力值OK1 { get; set; }
+	/// <summary>D1010: 拉力值1结果（1=OK）</summary>
+	[BinaryPoint(Offset = 1010, SrcAddress = "D1010", ByteLength = 2, Description = "拉力值结果1")]
+	public partial short 压力值OK1 { get; set; }
 
-	/// <summary>D1004-D1005: 压力值2 (float)</summary>
-	[BinaryPoint(Offset = 1011, SrcAddress = "D1012", ByteLength = 2, Description = "压力值OK2")]
-	public partial float 压力值OK2 { get; set; }
+	/// <summary>D1012: 拉力值2结果（1=OK）</summary>
+	[BinaryPoint(Offset = 1012, SrcAddress = "D1012", ByteLength = 2, Description = "拉力值结果2")]
+	public partial short 压力值OK2 { get; set; }
 
-	/// <summary>D1006-D1007: 压力值3 (float)</summary>
-	[BinaryPoint(Offset = 1012, SrcAddress = "D1014", ByteLength = 2, Description = "压力值OK3")]
-	public partial float 压力值OK3 { get; set; }
+	/// <summary>D1014: 拉力值3结果（1=OK）</summary>
+	[BinaryPoint(Offset = 1014, SrcAddress = "D1014", ByteLength = 2, Description = "拉力值结果3")]
+	public partial short 压力值OK3 { get; set; }
 
-	/// <summary>D1008-D1009: 压力值4 (float)</summary>
-	[BinaryPoint(Offset = 1013, SrcAddress = "D1016", ByteLength = 2, Description = "压力值OK4")]
-	public partial float 压力值OK4 { get; set; }
+	/// <summary>D1016: 拉力值4结果（1=OK）</summary>
+	[BinaryPoint(Offset = 1016, SrcAddress = "D1016", ByteLength = 2, Description = "拉力值结果4")]
+	public partial short 压力值OK4 { get; set; }
+
+	/// <summary>D1018-D1019: 拉力最大值5</summary>
+	[BinaryPoint(Offset = 1018, SrcAddress = "D1018", ByteLength = 4, Description = "拉力最大值5")]
+	public partial float 压力值5 { get; set; }
+
+	/// <summary>D1020-D1021: 拉力最大值6</summary>
+	[BinaryPoint(Offset = 1020, SrcAddress = "D1020", ByteLength = 4, Description = "拉力最大值6")]
+	public partial float 压力值6 { get; set; }
+
+	/// <summary>D1022: 拉力值5结果（1=OK）</summary>
+	[BinaryPoint(Offset = 1022, SrcAddress = "D1022", ByteLength = 2, Description = "拉力值结果5")]
+	public partial short 压力值OK5 { get; set; }
+
+	/// <summary>D1024: 拉力值6结果（1=OK）</summary>
+	[BinaryPoint(Offset = 1024, SrcAddress = "D1024", ByteLength = 2, Description = "拉力值结果6")]
+	public partial short 压力值OK6 { get; set; }
+
+	/// <summary>D1026-D1027: 拉力最大值7</summary>
+	[BinaryPoint(Offset = 1026, SrcAddress = "D1026", ByteLength = 4, Description = "拉力最大值7")]
+	public partial float 压力值7 { get; set; }
+
+	/// <summary>D1028-D1029: 拉力最大值8</summary>
+	[BinaryPoint(Offset = 1028, SrcAddress = "D1028", ByteLength = 4, Description = "拉力最大值8")]
+	public partial float 压力值8 { get; set; }
+
+	/// <summary>D1030: 拉力值7结果（1=OK）</summary>
+	[BinaryPoint(Offset = 1030, SrcAddress = "D1030", ByteLength = 2, Description = "拉力值结果7")]
+	public partial short 压力值OK7 { get; set; }
+
+	/// <summary>D1032: 拉力值8结果（1=OK）</summary>
+	[BinaryPoint(Offset = 1032, SrcAddress = "D1032", ByteLength = 2, Description = "拉力值结果8")]
+	public partial short 压力值OK8 { get; set; }
 
 	// ── HSL 读取方法 ──
 

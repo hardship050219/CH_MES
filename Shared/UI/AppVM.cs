@@ -59,6 +59,7 @@ public partial class AppVM : CommunityToolkit.Mvvm.ComponentModel.ObservableObje
 		NavManager.NavInfos.Add(new NavigationInfo("主页") { ViewModel = typeof(MainVM), AllowClose = false });
 		NavManager.NavInfos.Add(new NavigationInfo("数据查询") { ViewModel = typeof(QueryVM), AllowClose = false });
 		NavManager.NavInfos.Add(new NavigationInfo("系统配置") { ViewModel = typeof(ConfigVM), AllowClose = false });
+		NavManager.NavInfos.Add(new NavigationInfo("参数配置") { ViewModel = typeof(ParamConfigVM), AllowClose = false });
 	}
 
 	public void InitializeThemes()
@@ -123,6 +124,10 @@ public partial class AppVM : CommunityToolkit.Mvvm.ComponentModel.ObservableObje
 			nameof(ConfigVM) => new ConfigPage
 			{
 				DataContext = new ConfigVM()
+			},
+			nameof(ParamConfigVM) => new ParamConfigPage
+			{
+				DataContext = new ParamConfigVM()
 			},
 			_ => new MainPage { DataContext = new MainVM(app.MesIntegration, app.Plc, app.Config) }
 		};

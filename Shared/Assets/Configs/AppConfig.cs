@@ -18,7 +18,7 @@ public class AppConfig : ConfigBase
 	// ── PLC ──
 	public string PlcIpAddress { get; set; } = "192.168.250.1";
 	public int PlcPort { get; set; } = 9600;
-	public int PlcPollingIntervalMs { get; set; } = 300;
+	public int PlcPollingIntervalMs { get; set; } = 200;
 	public int PlcReconnectIntervalMs { get; set; } = 5000;
 
 	// ════════════════════════════════════════════════════════
@@ -87,9 +87,12 @@ public class AppConfig : ConfigBase
 	/// <summary>工站名称（如 拉力检测）</summary>
 	public string StationName { get; set; } = "拉力检测";
 
-	/// <summary>拉力检测属性名数组（含单位），与 PLC 拉力值一一对应。
-	/// 如 ["拉力值1N", "拉力值2N", "拉力值3N", "拉力值4N"]</summary>
-	public string[] TensionAttrNames { get; set; } = ["拉力值1(N)", "拉力值2(N)", "拉力值3(N)", "拉力值4(N)"];
+	/// <summary>拉力检测属性名数组（含单位），与 PLC 拉力值一一对应。</summary>
+	public string[] TensionAttrNames { get; set; } =
+	[
+		"拉力值1(N)", "拉力值2(N)", "拉力值3(N)", "拉力值4(N)",
+		"拉力值5(N)", "拉力值6(N)", "拉力值7(N)", "拉力值8(N)",
+	];
 
 	// ════════════════════════════════════════════════════════
 	// 自动异常提报（可选）

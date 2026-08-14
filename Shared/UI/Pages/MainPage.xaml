@@ -185,6 +185,7 @@
                                   Width="120" HorizontalAlignment="Left"/>
                         <Button Grid.Column="2" Content="复位" FontSize="14"
                                 Width="80" Height="30" Padding="0" Margin="8,0,0,0"
+                                FontFamily="Microsoft YaHei" FontWeight="Normal"
                                 Style="{StaticResource MahApps.Styles.Button}"
                                 Command="{Binding ResetStandCommand}"/>
                     </Grid>
@@ -232,24 +233,74 @@
                             <TextBlock Text="拉力1" FontSize="11" Foreground="Gray"
                                        HorizontalAlignment="Center"/>
                             <TextBlock Text="{Binding Press1, StringFormat=N3}" FontSize="16"
+                                       Foreground="{Binding Press1Brush}"
                                        FontWeight="Bold" HorizontalAlignment="Center"/>
                         </StackPanel>
                         <StackPanel Grid.Column="1" HorizontalAlignment="Center">
                             <TextBlock Text="拉力2" FontSize="11" Foreground="Gray"
                                        HorizontalAlignment="Center"/>
                             <TextBlock Text="{Binding Press2, StringFormat=N3}" FontSize="16"
+                                       Foreground="{Binding Press2Brush}"
                                        FontWeight="Bold" HorizontalAlignment="Center"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2" HorizontalAlignment="Center">
                             <TextBlock Text="拉力3" FontSize="11" Foreground="Gray"
                                        HorizontalAlignment="Center"/>
                             <TextBlock Text="{Binding Press3, StringFormat=N3}" FontSize="16"
+                                       Foreground="{Binding Press3Brush}"
                                        FontWeight="Bold" HorizontalAlignment="Center"/>
                         </StackPanel>
                         <StackPanel Grid.Column="3" HorizontalAlignment="Center">
                             <TextBlock Text="拉力4" FontSize="11" Foreground="Gray"
                                        HorizontalAlignment="Center"/>
                             <TextBlock Text="{Binding Press4, StringFormat=N3}" FontSize="16"
+                                       Foreground="{Binding Press4Brush}"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,10,0,0">
+                        <Grid.Style>
+                            <Style TargetType="Grid">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding SelectedStand}" Value="料号2">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </Grid.Style>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                            <TextBlock Text="拉力5" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Press5, StringFormat=N3}" FontSize="16"
+                                       Foreground="{Binding Press5Brush}"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                            <TextBlock Text="拉力6" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Press6, StringFormat=N3}" FontSize="16"
+                                       Foreground="{Binding Press6Brush}"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                            <TextBlock Text="拉力7" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Press7, StringFormat=N3}" FontSize="16"
+                                       Foreground="{Binding Press7Brush}"
+                                       FontWeight="Bold" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                            <TextBlock Text="拉力8" FontSize="11" Foreground="Gray"
+                                       HorizontalAlignment="Center"/>
+                            <TextBlock Text="{Binding Press8, StringFormat=N3}" FontSize="16"
+                                       Foreground="{Binding Press8Brush}"
                                        FontWeight="Bold" HorizontalAlignment="Center"/>
                         </StackPanel>
                     </Grid>

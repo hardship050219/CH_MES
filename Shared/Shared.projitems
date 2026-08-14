@@ -67,6 +67,13 @@
     <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\QueryVM.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\RegisterPage.xaml.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\RegisterVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\ParamConfigVM.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\ParamConfigPage.xaml.cs">
+      <DependentUpon>ParamConfigPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\UnlockDialog.xaml.cs">
+      <DependentUpon>UnlockDialog.xaml</DependentUpon>
+    </Compile>
     <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\@Internal\AboutUsPage.xaml.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Pages\@Internal\AboutUsVM.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)UI\Layouts\DefaultLayout.xaml.cs" />
@@ -81,6 +88,8 @@
     <Page Include="$(MSBuildThisFileDirectory)UI\Pages\PlcMonitorPage.xaml" />
     <Page Include="$(MSBuildThisFileDirectory)UI\Pages\QueryPage.xaml" />
     <Page Include="$(MSBuildThisFileDirectory)UI\Pages\RegisterPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\ParamConfigPage.xaml" />
+    <Page Include="$(MSBuildThisFileDirectory)UI\Pages\UnlockDialog.xaml" />
     <Page Include="$(MSBuildThisFileDirectory)UI\Pages\@Internal\AboutUsPage.xaml" />
     <Page Include="$(MSBuildThisFileDirectory)UI\Layouts\DefaultLayout.xaml" />
     <Page Include="$(MSBuildThisFileDirectory)UI\Layouts\StartUpLayout.xaml" />

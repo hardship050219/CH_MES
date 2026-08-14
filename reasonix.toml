@@ -1,0 +1,2 @@
+[permissions]
+allow = ["explore", "Edit", "task", "Bash(cd \"D:/Desktop/中昌/沪光/CH-HG-MES\" && dotnet build MES_Station/MES_Station.csproj 2>&1 | tail -50)", "Bash(where msbuild 2>&1; dotnet build WPF_CORE/WPF_CORE.csproj 2>&1 | tail -20)"]

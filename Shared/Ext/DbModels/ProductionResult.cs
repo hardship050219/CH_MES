@@ -39,6 +39,9 @@ public class ProductionResult
 	[SugarColumn(Length = 10)]
 	public string CheckResult { get; set; } = string.Empty;
 
+	/// <summary>本条记录包含的拉力通道数（料号1=4，料号2=8）</summary>
+	public int TensionCount { get; set; } = 4;
+
 	/// <summary>压力值1</summary>
 	public float Pressure1 { get; set; }
 
@@ -50,6 +53,18 @@ public class ProductionResult
 
 	/// <summary>压力值4</summary>
 	public float Pressure4 { get; set; }
+
+	/// <summary>压力值5（料号2）</summary>
+	public float Pressure5 { get; set; }
+
+	/// <summary>压力值6（料号2）</summary>
+	public float Pressure6 { get; set; }
+
+	/// <summary>压力值7（料号2）</summary>
+	public float Pressure7 { get; set; }
+
+	/// <summary>压力值8（料号2）</summary>
+	public float Pressure8 { get; set; }
 
 	/// <summary>报工是否成功</summary>
 	public bool ReportedToMes { get; set; }

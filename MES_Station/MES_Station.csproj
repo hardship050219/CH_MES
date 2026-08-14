@@ -43,7 +43,6 @@
 		</ItemGroup>
 
 		<ItemGroup>
-			<Resource Include="Assets\Images\logo.ico" />
 			<Folder Include="Assets\@Copy" />
 			<Folder Include="Ext\.generated\" />
 		</ItemGroup>

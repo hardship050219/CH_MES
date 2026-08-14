@@ -63,12 +63,13 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 	// ════════════════════════════════════════════════════════
 	// 料号切换（MES_Station 专属）
 	// ════════════════════════════════════════════════════════
-	public List<string> Stands { get; } = ["料号1", "料号2"];
+	public List<string> Stands { get; } = ["61244", "42823"];
 	public partial string SelectedStand { get; set; }
 
 	partial void OnSelectedStandChanged(string value)
 	{
-		var d900Value = value == "料号2" ? (short)2 : (short)1;
+		var d900Value = value == "42823" ? (short)2 : (short)1;
+		ResetTensionResultBrushes();
 		var plc = App.CurrentApp?.Plc;
 		if (plc != null)
 		{
@@ -105,12 +106,44 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 	public partial double Press2 { get; set; }
 	public partial double Press3 { get; set; }
 	public partial double Press4 { get; set; }
+	public partial double Press5 { get; set; }
+	public partial double Press6 { get; set; }
+	public partial double Press7 { get; set; }
+	public partial double Press8 { get; set; }
 
-	// ── 拉力实时值 / 设定值 ──
-	public partial float LeftTensionActual { get; set; }   // D114
-	public partial float LeftTensionSet { get; set; }      // D2000
-	public partial float RightTensionActual { get; set; }  // D214
-	public partial float RightTensionSet { get; set; }     // D2002
+	public partial Brush Press1Brush { get; set; } = Brushes.Gray;
+	public partial Brush Press2Brush { get; set; } = Brushes.Gray;
+	public partial Brush Press3Brush { get; set; } = Brushes.Gray;
+	public partial Brush Press4Brush { get; set; } = Brushes.Gray;
+	public partial Brush Press5Brush { get; set; } = Brushes.Gray;
+	public partial Brush Press6Brush { get; set; } = Brushes.Gray;
+	public partial Brush Press7Brush { get; set; } = Brushes.Gray;
+	public partial Brush Press8Brush { get; set; } = Brushes.Gray;
+
+	// ── 当前料号的拉力实时值 / 设定值 ──
+	public partial float LeftTensionActual { get; set; }
+	public partial float LeftTensionSet { get; set; }
+	public partial float RightTensionActual { get; set; }
+	public partial float RightTensionSet { get; set; }
+
+	private void ResetTensionResultBrushes()
+	{
+		Press1Brush = Press2Brush = Press3Brush = Press4Brush = Brushes.Gray;
+		Press5Brush = Press6Brush = Press7Brush = Press8Brush = Brushes.Gray;
+	}
+
+	private void UpdateTensionResultBrushes(bool[] tensionOk)
+	{
+		var brushes = tensionOk.Select(ok => ok ? GreenBrush : RedBrush).ToArray();
+		if (brushes.Length > 0) Press1Brush = brushes[0];
+		if (brushes.Length > 1) Press2Brush = brushes[1];
+		if (brushes.Length > 2) Press3Brush = brushes[2];
+		if (brushes.Length > 3) Press4Brush = brushes[3];
+		if (brushes.Length > 4) Press5Brush = brushes[4];
+		if (brushes.Length > 5) Press6Brush = brushes[5];
+		if (brushes.Length > 6) Press7Brush = brushes[6];
+		if (brushes.Length > 7) Press8Brush = brushes[7];
+	}
 #endif
 
 	// ════════════════════════════════════════════════════════
@@ -230,7 +263,7 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 
 #if MES_STATION
 		IsMesStationMode = true;
-		SelectedStand = LoadLastMaterial() == 2 ? "料号2" : "料号1";
+		SelectedStand = LoadLastMaterial() == 2 ? "42823" : "61244";
 #endif
 
 		// ── MES 事件 ──
@@ -262,11 +295,17 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 			UpdateFlow();
 		};
 
-		plc.OnResultReady += (pressures, isOk, tensionOk) =>
+		plc.OnResultReady += (tensions, isOk, tensionOk) =>
 		{
-			PressureDisplay = string.Join(" / ", pressures.Select(p => p.ToString("F3")));
-			AppendLog($"检测完成: {(isOk ? "OK" : "NG")}  压力: {PressureDisplay}");
-			UpdateFlow();
+			Application.Current.Dispatcher.BeginInvoke(() =>
+			{
+				PressureDisplay = string.Join(" / ", tensions.Select(p => p.ToString("F3")));
+#if MES_STATION
+				UpdateTensionResultBrushes(tensionOk);
+#endif
+				AppendLog($"检测完成: {(isOk ? "OK" : "NG")}  拉力: {PressureDisplay}");
+				UpdateFlow();
+			});
 		};
 
 		// ── 定时刷新 ──
@@ -274,8 +313,9 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 		_pollTimer.Tick += (_, _) =>
 		{
 			var plcStruct = App.CurrentApp.PlcStruct;
+			var plcSnapshot = App.CurrentApp.Plc.Snapshot;
 			PlcStatus = plcStruct.状态控制;
-			PlcConnected = App.CurrentApp.Plc.connectResult?.IsSuccess == true;
+			PlcConnected = plcSnapshot.IsConnected;
 			PlcStatusText = PlcConnected ? "已连接" : "未连接";
 			PlcStatusBrush = PlcConnected ? new SolidColorBrush(Color.FromRgb(0x27, 0xAE, 0x60)) : new SolidColorBrush(Color.FromRgb(0xE7, 0x4C, 0x3C));
 			CurrentSN = _mes.CurrentSN ?? "-";
@@ -286,21 +326,25 @@ public partial class MainVM : ZC.Mvvm.ObservableObject
 			Press2 = plcStruct.压力值2;
 			Press3 = plcStruct.压力值3;
 			Press4 = plcStruct.压力值4;
-			if (PlcConnected)
+			Press5 = plcStruct.压力值5;
+			Press6 = plcStruct.压力值6;
+			Press7 = plcStruct.压力值7;
+			Press8 = plcStruct.压力值8;
+			var materialStand = plcSnapshot.SelectedMaterial == 2 ? "42823" : "61244";
+			if (SelectedStand != materialStand)
+				SelectedStand = materialStand;
+
+			LeftTensionActual = plcSnapshot.LeftActual;
+			RightTensionActual = plcSnapshot.RightActual;
+			if (plcSnapshot.SelectedMaterial == 2)
 			{
-				try
-				{
-					var client = App.CurrentApp.Plc.PlcClient;
-					var r1 = client.ReadFloat("D114");
-					var r2 = client.ReadFloat("D2000");
-					var r3 = client.ReadFloat("D214");
-					var r4 = client.ReadFloat("D2002");
-					if (r1.IsSuccess) LeftTensionActual = r1.Content;
-					if (r2.IsSuccess) LeftTensionSet = r2.Content;
-					if (r3.IsSuccess) RightTensionActual = r3.Content;
-					if (r4.IsSuccess) RightTensionSet = r4.Content;
-				}
-				catch { }
+				LeftTensionSet = plcSnapshot.Material2LeftSet;
+				RightTensionSet = plcSnapshot.Material2RightSet;
+			}
+			else
+			{
+				LeftTensionSet = plcSnapshot.Material1LeftSet;
+				RightTensionSet = plcSnapshot.Material1RightSet;
 			}
 #endif
 			UpdateFlow();
